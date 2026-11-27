@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exército de Bots — Central de Insights da Comunidade</title>
+  <meta name="description" content="Radar de tecnologias (prós e contras), FAQ da galera, stack recomendada, vitrine de projetos e métricas reais da comunidade Exército de Bots." />
+  <meta property="og:title" content="Exército de Bots — Central de Insights da Comunidade" />
+  <meta property="og:description" content="1.821 mensagens, 160 membros ativos, 327 dúvidas e o melhor das ferramentas, playbooks e projetos do grupo." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M18 25C18 20.58 21.58 17 26 17H38C42.42 17 46 20.58 46 25V37C46 41.42 42.42 45 38 45H26C21.58 45 18 41.42 18 37V25Z" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="3.5"/>
+            <circle cx="27" cy="30" r="3.5" fill="#34D399"/>
+            <circle cx="37" cy="30" r="3.5" fill="#22D3EE"/>
+            <path d="M26 38H38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 17V10" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Exército de Bots</strong>
+          <span>Central de Insights</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Seções principais">
+        <a href="#radar">Tecnologias</a>
+        <a href="#faq">FAQ</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#playbooks">Playbooks</a>
+        <a href="#pulso">Dados &amp; DDDs</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="openSearchBtn" class="search-trigger" type="button" aria-label="Buscar no portal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span>Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>Grupo GERAL · 23 a 27 de novembro de 2026 · Privacidade preservada</span>
+        </div>
+        <h1>O radar vivo do <span class="gradient-text">Exército de Bots</span></h1>
+        <p class="hero-subtitle">
+          Muita coisa boa se perde no meio das conversas paralelas do WhatsApp. Reunimos aqui o que a tropa realmente testou, aprovou, criticou, construiu e recomendou — pronto para consultar e mandar no grupo.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#faq" class="btn btn-primary">Ver FAQ da Galera</a>
+          <a href="#radar" class="btn btn-secondary">Prós &amp; Contras das Techs</a>
+          <a href="#ferramentas" class="btn btn-ghost">Stack do Gabriel &amp; Links</a>
+        </div>
+
+        <div id="kpiGrid" class="kpi-grid" aria-label="Indicadores principais"></div>
+
+        <div class="quote-callout">
+          <span class="quote-icon" aria-hidden="true">“</span>
+          <p>
+            <strong>Por que esta página existe:</strong> <em>“Aqui tem bastante conversa paralela (e isso é muito bom) mas às vezes perdemos boas informações.”</em> — <strong>Thales</strong>, no grupo. Este hub funciona como um “espelho” consultável dos achados da semana.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="section" id="resumo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Resumo Executivo</span>
+            <h2>Os 5 grandes consensos da semana</h2>
+          </div>
+          <p class="section-desc">O que emergiu com mais força depois de quase duas mil mensagens entre builders, donos de agência, devs e iniciantes.</p>
+        </div>
+        <div id="highlightsGrid" class="highlights-grid"></div>
+      </div>
+    </section>
+
+    <!-- TECH RADAR -->
+    <section class="section" id="radar">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Radar de Tecnologias</span>
+            <h2>O que a galera falou de bem e de mal</h2>
+          </div>
+          <p class="section-desc">Avaliação honesta, sem hype, baseada nos relatos reais de quem colocou cada ferramenta para rodar no dia a dia.</p>
+        </div>
+
+        <div class="toolbar">
+          <div id="techFilters" class="filter-pills" role="tablist" aria-label="Filtrar tecnologias por categoria"></div>
+          <div class="inline-search">
+            <input id="techSearch" type="search" placeholder="Filtrar tecnologia, modelo ou dor..." aria-label="Filtrar tecnologias" />
+          </div>
+        </div>
+
+        <div id="techGrid" class="tech-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Dúvidas Mais Recorrentes</span>
+            <h2>FAQ da Comunidade</h2>
+          </div>
+          <p class="section-desc">327 perguntas apareceram no grupo em 5 dias (18% de todas as mensagens). Aqui estão as campeãs com as melhores respostas da turma.</p>
+        </div>
+
+        <div class="toolbar">
+          <div id="faqFilters" class="filter-pills" role="tablist" aria-label="Filtrar FAQ por tema"></div>
+          <div class="inline-search">
+            <input id="faqSearch" type="search" placeholder="Buscar uma dúvida (ex: tokens, VPS, ban)..." aria-label="Buscar no FAQ" />
+          </div>
+        </div>
+
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- PLAYBOOKS -->
+    <section class="section" id="playbooks">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Guias Acionáveis</span>
+            <h2>Playbooks prontos para aplicar</h2>
+          </div>
+          <p class="section-desc">Os três maiores aprendizados práticos da semana condensados em passo a passo direto ao ponto.</p>
+        </div>
+
+        <div id="playbooksGrid" class="playbooks-grid"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS & STACK -->
+    <section class="section" id="ferramentas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Curadoria para Salvar nos Favoritos</span>
+            <h2>Ferramentas &amp; Stack Recomendadas</h2>
+          </div>
+          <p class="section-desc">A lista oficial que o Gabriel Buzzi Venturi compartilhou, mais os links úteis validados pelos membros e o kit open-source de segurança.</p>
+        </div>
+
+        <div class="stack-tabs" role="tablist" aria-label="Abas de ferramentas">
+          <button class="stack-tab active" data-tab="gabriel" role="tab" aria-selected="true">Stack do Gabriel (29)</button>
+          <button class="stack-tab" data-tab="community" role="tab" aria-selected="false">Links da Comunidade (21)</button>
+          <button class="stack-tab" data-tab="security" role="tab" aria-selected="false">Kit Segurança Open Source (12)</button>
+        </div>
+
+        <div id="tab-gabriel" class="tab-panel active">
+          <div class="stack-columns">
+            <div class="stack-card">
+              <div class="stack-card-head">
+                <span class="pill pill-emerald">Apps do dia a dia</span>
+                <span class="mono-muted" id="appsCount"></span>
+              </div>
+              <ul id="gabrielAppsList" class="stack-list"></ul>
+            </div>
+            <div class="stack-card">
+              <div class="stack-card-head">
+                <span class="pill pill-cyan">Serviços &amp; Infra</span>
+                <span class="mono-muted" id="servicesCount"></span>
+              </div>
+              <ul id="gabrielServicesList" class="stack-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-community" class="tab-panel">
+          <div id="communityResourcesGrid" class="resources-grid"></div>
+        </div>
+
+        <div id="tab-security" class="tab-panel">
+          <div class="security-banner">
+            <strong>Curadoria compartilhada por Bruno Camossi:</strong> 12 projetos gratuitos no GitHub para auditar chaves vazadas, containers, código e skills de IA. <em>Dica de início: rode o TruffleHog primeiro para checar segredos no Git.</em>
+          </div>
+          <div id="securityKitGrid" class="resources-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEOPLE & PROJECTS -->
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Vitrine da Tropa</span>
+            <h2>Pessoas &amp; Projetos em Construção</h2>
+          </div>
+          <p class="section-desc">Quem está botando a mão na massa no grupo — de SaaS erguido em 24h a clínicas médicas, agências e projetos open-source.</p>
+        </div>
+
+        <div class="toolbar">
+          <div id="projectFilters" class="filter-pills" role="tablist" aria-label="Filtrar projetos por área"></div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS / PULSE -->
+    <section class="section" id="pulso">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Pulso da Comunidade</span>
+            <h2>Números, Ritmo &amp; Mapa de DDDs</h2>
+          </div>
+          <p class="section-desc">Radiografia quantitativa dos 5 dias de conversa — sem expor nenhum número de telefone.</p>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>Volume diário de mensagens</h3>
+                <p>Mensagens enviadas e membros ativos por dia</p>
+              </div>
+              <span class="pill pill-emerald">Pico: 26/11 (634)</span>
+            </div>
+            <div id="dailyChart" class="chart-host"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>Horários de pico do grupo</h3>
+                <p>Distribuição por hora (BRT) — maior movimento às 10h e entre 17h–19h</p>
+              </div>
+              <span class="pill pill-cyan">17h–19h: 544 msgs</span>
+            </div>
+            <div id="hourlyChart" class="chart-host"></div>
+          </article>
+
+          <article class="chart-card chart-wide">
+            <div class="chart-head">
+              <div>
+                <h3>Temas e tecnologias mais citados</h3>
+                <p>Número de mensagens mencionando cada ecossistema</p>
+              </div>
+              <span class="pill pill-amber">Top 12 tópicos</span>
+            </div>
+            <div id="topicsChart" class="chart-host"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>Vozes mais ativas da semana</h3>
+                <p>Top 12 membros por volume de mensagens no período</p>
+              </div>
+              <span class="pill pill-emerald">160 ativos no total</span>
+            </div>
+            <div id="contributorsList" class="rank-list"></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>De onde vem a tropa (DDDs)</h3>
+                <p id="geoNote"></p>
+              </div>
+              <span class="pill pill-violet">32 DDDs · 18 UFs + Intl</span>
+            </div>
+            <div id="regionsBars" class="regions-bars"></div>
+            <div class="ddd-cloud-wrap">
+              <span class="ddd-cloud-label">DDDs registrados nas entradas do período:</span>
+              <div id="dddCloud" class="ddd-cloud"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Exército de Bots · Central de Insights</strong>
+        <p>Compilado a partir do grupo GERAL (23–27/11/2026). Privacidade em primeiro lugar: zero números de telefone completos, zero e-mails pessoais e zero exports brutos publicados.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#topo">Voltar ao topo ↑</a>
+        <a href="https://github.com/gmbueno/exercito-de-bots-insights" target="_blank" rel="noopener noreferrer">Repositório no GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="searchModal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Busca global">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box">
+      <div class="modal-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="globalSearchInput" type="search" placeholder="Buscar em tecnologias, FAQ, ferramentas, playbooks e projetos..." autocomplete="off" />
+        <button class="kbd-btn" type="button" data-close-modal>ESC</button>
+      </div>
+      <div id="globalSearchResults" class="modal-results"></div>
+    </div>
+  </div>
+
+  <script src="./scripts/charts.js" defer></script>
+  <script src="./scripts/app.js" defer></script>
+</body>
+</html>
