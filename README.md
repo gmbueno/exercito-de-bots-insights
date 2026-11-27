@@ -2,7 +2,7 @@
 
 Portal público com os dados, debates de ferramentas, dúvidas frequentes, playbooks e projetos extraídos do grupo **GERAL** da comunidade **Exército de Bots** (23 a 27 de novembro de 2026).
 
-Site publicado: https://gmbueno.github.io/exercito-de-bots-insights/
+Site publicado: https://exercitodebots.com/
 
 ## Organização das abas
 
