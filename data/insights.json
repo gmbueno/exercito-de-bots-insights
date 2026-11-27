@@ -3,14 +3,13 @@
     "community": "Exército de Bots",
     "group": "GERAL",
     "period": "23 a 27 de novembro de 2026",
-    "daysAnalyzed": 5,
-    "privacyNote": "Todos os números de telefone completos foram removidos; exibimos apenas nomes públicos de exibição e códigos DDD agregados."
+    "daysAnalyzed": 5
   },
   "kpis": {
     "userMessages": 1821,
     "activeMembers": 160,
     "questionsAsked": 327,
-    "questionSharePct": 18.0,
+    "questionSharePct": 18,
     "linksShared": 72,
     "mediaShared": 82,
     "uniqueDdds": 32,
@@ -19,362 +18,398 @@
     "wordsExchanged": 22991,
     "peakDay": "26/11",
     "peakDayMessages": 634,
-    "peakHours": "17h – 19h"
+    "peakHours": "17h às 19h"
   },
   "highlights": [
     {
-      "tag": "Consenso #1",
-      "title": "Assinatura vence API no custo-benefício",
-      "summary": "O grupo foi quase unânime: pagar API direta para rodar agentes o dia inteiro é inviável ('restaurante de alto padrão: passa fome e paga caro'). A fórmula vencedora é conectar assinaturas (Claude Pro/Max/Ultra, GPT, Gemini Pro) e usar os créditos bônus de API do Max/Ultra apenas em sistemas externos com modelos leves como Haiku.",
+      "id": "hl-assinatura",
+      "tag": "Custos",
+      "title": "Assinatura sai muito mais barato do que pagar API",
+      "tldr": "Conectar Claude Max, GPT ou Gemini Pro no OpenBot evita a conta salgada por token.",
+      "detail": "Quem simulou o próprio consumo na API desistiu rápido. Artur resumiu o sentimento do grupo: pagar API direta é como comer em restaurante caro e sair com fome. O padrão adotado foi usar assinaturas mensais para os agentes e reservar os créditos bônus de API dos planos Max e Ultra para sistemas externos com Haiku.",
       "accent": "emerald"
     },
     {
+      "id": "hl-separacao",
       "tag": "Arquitetura",
-      "title": "Building pontual vs. Operação autônoma",
-      "summary": "Gabriel Buzzi Venturi resumiu a divisão adotada pela turma: ferramentas como T3 Code, Orca ou Claude Code ficam para construir features e código pesado; OpenBot (ou Hermes / Agentes.chat) entra para operação 24/7, rotinas, memória por agente e comunicação entre bots.",
+      "title": "Uma ferramenta para codar, outra para operar",
+      "tldr": "T3 Code, Orca e Claude Code ficam no código; OpenBot e Hermes cuidam das rotinas 24/7.",
+      "detail": "Gabriel Buzzi Venturi separou bem os dois mundos. Quando a tarefa é construir um app ou uma feature específica, ferramentas de código respondem melhor e não misturam contexto. Quando a ideia é manter agentes com memória própria, rotinas agendadas e conversa entre bots, o OpenBot entra melhor.",
       "accent": "cyan"
     },
     {
-      "tag": "Infraestrutura",
-      "title": "A corrida pela VPS 24/7 (e o atalho da Oracle)",
-      "summary": "Deixar o PC pessoal ligado incomoda quem depende de rotinas contínuas. Hostinger, Contabo, Hetzner e PaaS (GuaraCloud/Coolify) dominaram o debate — junto com o tutorial passo a passo do Oracle Always Free via Pay-As-You-Go (12–24 GB de RAM grátis).",
+      "id": "hl-vps",
+      "tag": "Infra",
+      "title": "Servidor ligado o dia inteiro virou prioridade",
+      "tldr": "4 GB de RAM já dão conta do OpenBot; Oracle Always Free, Contabo e Hostinger lideram.",
+      "detail": "Rodar agentes no notebook pessoal incomoda assim que a máquina entra em repouso. A turma se dividiu entre a VPS gratuita da Oracle (12 a 24 GB de RAM ativando o Pay-As-You-Go), Contabo para muita RAM barata, Hostinger pela facilidade, Hetzner pela estabilidade em IPv4 e opções PaaS como GuaraCloud.",
       "accent": "amber"
     },
     {
-      "tag": "Gargalo Real",
-      "title": "Tokens, limite de 5h e memória RAM",
-      "summary": "Quando Gabriel perguntou qual o maior gargalo do curso, 'tokens' foi a resposta imediata. A saída da galera: hierarquia de modelos (Opus só para direção/código/edição, Sonnet para roteiro, Haiku/DeepSeek/GLM para rotina), modelos de backup no OpenBot e evitar jogar PDFs crus no contexto.",
+      "id": "hl-tokens",
+      "tag": "Gargalo",
+      "title": "Limite de 5 horas do Claude é a dor mais frequente",
+      "tldr": "Misturar modelos por função e parar de subir PDF cru resolve boa parte do problema.",
+      "detail": "Quando o Gabriel perguntou qual era o maior entrave do curso, o consumo de tokens liderou na hora. Quem estabilizou a conta deixou Opus só para gerentes, código e edição; moveu roteiros para Sonnet; colocou suporte em Haiku ou DeepSeek; e ativou modelos de backup no OpenBot.",
       "accent": "rose"
     },
     {
-      "tag": "Atenção no WhatsApp",
-      "title": "Imposto Meta vs. Risco de Ban",
-      "summary": "Para atendimento crítico e disparos em massa (ex.: 2.000 msgs), a API oficial reduz muito o risco de queda — mas o custo por mensagem pesou no bolso. Quem usa WAHA, Evolution, WhatsApp MCP ou wacli mitiga bloqueios usando leitura local ou cadência humanizada + opt-out.",
+      "id": "hl-whatsapp",
+      "tag": "WhatsApp",
+      "title": "API oficial cobra por mensagem, mas não derruba o chip",
+      "tldr": "Disparo em massa pede Meta oficial; leitura pessoal roda tranquila no wacli ou pasta local.",
+      "detail": "A cobrança por mensagem da Meta pesou para quem atende em volume (Matheus comparou o aumento ao custo de um funcionário). Mesmo assim, quem precisa disparar 2.000 mensagens ou proteger um número comercial evita APIs não oficiais. Para leitura pessoal sem envio, wacli e acesso à base local reduzem bastante o risco.",
       "accent": "violet"
     }
   ],
   "technologies": [
     {
       "id": "claude",
-      "name": "Claude (Opus 5.5 / Sonnet / Fable / Haiku)",
+      "name": "Claude (Opus 5.5, Sonnet, Fable, Haiku)",
+      "shortName": "Claude",
       "category": "Modelos de IA",
       "mentions": 162,
-      "sentiment": "Consenso Positivo",
+      "sentiment": "Aprovado",
       "sentimentType": "positive",
-      "summary": "Cérebro preferido da comunidade para orquestração, código e edição de vídeo/animações — com o famoso veredito: '5 editores não fazem o trabalho de 1 Claude 5x bem alinhado'.",
+      "tldr": "Principal modelo do grupo para código e vídeo; o limite de 5h no plano de US$ 100 aperta em produção.",
+      "summary": "Apareceu em 162 mensagens, quase sempre como base dos agentes principais. Quem edita vídeo e cria apps afirmou que o plano Max 5x se paga rápido, mas a cota de 5 horas trava quem produz em volume alto.",
       "pros": [
-        "Opus 5.5 (Medium/High/Max) é referência em arquitetura, refatoração visual e edição de vídeos crua sem skills.",
-        "Planos Max/Ultra incluem créditos mensais de API ($100–$250) que a galera reaproveita em sistemas de clientes com Haiku.",
-        "Conecta direto no OpenBot, T3 Code, Orca e extensão Claude in Chrome (usada até para configurar VPS inteira sozinho).",
-        "Sonnet e Haiku equilibram custo e velocidade em roteiros, pesquisas e suporte."
+        "Opus 5.5 (Medium, High e Max) entrega código, refatoração visual e edição de vídeo mesmo sem skills prontas.",
+        "Planos Max e Ultra liberam US$ 100 a US$ 250 em créditos mensais de API, usados pela turma em sistemas de clientes com Haiku.",
+        "Extensão Claude in Chrome configurou VPS na Oracle do zero sem precisar mexer no terminal."
       ],
       "cons": [
-        "Limite de 5 horas no plano de $100 trava operações de vídeo intenso (só o de $200 remove essa trava).",
-        "Não gera imagens nativamente — precisa chamar CLI do ChatGPT/GPT Image 2 ou outra ferramenta.",
-        "Guardrails considerados excessivamente restritivos em copywriting e avisos de segurança.",
-        "Alguns membros notaram degradação temporária no Opus 5.5 em fluxos novos e consumo explosivo ao ler PDFs grandes."
+        "Limite de 5 horas no plano de US$ 100 interrompe sessões pesadas (só o plano de US$ 200 tira essa trava).",
+        "Não gera imagens; obriga a chamar a CLI do ChatGPT ou GPT Image 2.",
+        "Guardrails bloqueiam copies mais diretas e dão avisos excessivos de segurança.",
+        "PDFs grandes drenam a cota rápido e alguns membros sentiram o Opus 5.5 mais instável em fluxos novos."
       ],
-      "verdict": "Use Opus (Medium/High) para os agentes 'diretores', código e edição; delegue roteiro/pesquisa ao Sonnet e suporte ao Haiku."
+      "whenToUse": "Opus (Medium ou High) nos agentes coordenadores, código e edição. Sonnet em roteiros e pesquisa. Haiku em suporte."
     },
     {
       "id": "openbot",
       "name": "OpenBot",
-      "category": "Orquestradores & Bots",
+      "shortName": "OpenBot",
+      "category": "Orquestradores",
       "mentions": 125,
-      "sentiment": "Consenso Positivo",
+      "sentiment": "Aprovado",
       "sentimentType": "positive",
-      "summary": "Plataforma central do curso para times de agentes autônomos com memória própria, comunicação entre bots, rotinas e app mobile.",
+      "tldr": "Melhor porta de entrada para times de agentes e app mobile; menos indicado para codar 5 tasks ao mesmo tempo.",
+      "summary": "Ferramenta central do curso. A galera gosta da interface, do aplicativo de celular e da comunicação nativa entre agentes, mas prefere separar o desenvolvimento pesado em outra ferramenta.",
       "pros": [
-        "Interface elogiada, app mobile excelente e curva de entrada muito mais amigável que alternativas técnicas.",
-        "Agentes sabem da existência uns dos outros, conversam entre si e trabalham em fila paralela.",
-        "Versão 0.78+ já trouxe Webhook nativo e opção de configurar modelos/contas de backup para quando a cota acabar.",
-        "Permite conectar assinatura própria (Claude, GPT, Gemini) e exportar/importar agentes entre servidor local e VPS."
+        "Interface limpa, app mobile elogiado e curva de aprendizado baixa comparada ao Hermes.",
+        "Agentes enxergam uns aos outros, trocam tarefas e rodam em fila paralela.",
+        "Versão 0.78 trouxe webhook nativo e fallback automático para contas ou modelos de backup.",
+        "Permite conectar assinatura própria e exportar agentes do PC para a VPS."
       ],
       "cons": [
-        "Vários usuários relataram mistura de contexto ou lentidão ao tentar rodar 4–5 tasks pesadas de desenvolvimento em paralelo.",
-        "No servidor local, para de funcionar se o computador desligar — exige VPS ou máquina dedicada 24/7.",
-        "Usar os créditos próprios do OpenBot compensa menos do que conectar uma assinatura do Claude/GPT.",
-        "O ditado por voz nativo foi considerado fraco frente a Wispr Flow, Hex e Handy."
+        "Mistura contexto ou fica lento ao rodar 4 ou 5 tarefas complexas de código em paralelo.",
+        "Rodando local, para tudo quando o computador desliga.",
+        "Créditos próprios saem mais caros do que conectar a assinatura do Claude ou GPT.",
+        "Ditado por voz embutido ainda fica atrás de Wispr Flow, Hex e Handy."
       ],
-      "verdict": "Excelente para operação, marketing, conteúdo e coordenação de squads. Para codar pesado, redirecione para T3 Code ou Orca."
+      "whenToUse": "Operação diária, marketing, conteúdo e coordenação de equipes. Para desenvolvimento pesado, acione T3 Code ou Orca via MCP."
+    },
+    {
+      "id": "vps-infra",
+      "name": "VPS e PaaS (Oracle, Contabo, Hostinger, Hetzner, GuaraCloud)",
+      "shortName": "VPS & Cloud",
+      "category": "Infraestrutura",
+      "mentions": 98,
+      "sentiment": "Aprovado",
+      "sentimentType": "positive",
+      "tldr": "4 GB de RAM já sobram para o OpenBot; a escolha depende de orçamento, latência no Brasil e paciência com Linux.",
+      "summary": "Segundo assunto técnico mais quente da semana. Quem rodava local migrou para nuvem para não depender de notebook ligado.",
+      "pros": [
+        "Oracle Always Free (no modo Pay-As-You-Go): 12 a 24 GB de RAM e 200 GB de disco por R$ 0/mês com servidor em SP.",
+        "Contabo entrega muita RAM barata (de EUR 5,50 até R$ 90 a R$ 130 por 24 GB RAM e 8 vCPU).",
+        "Hetzner (EUR 3,69 a EUR 5/mês) tem ótimo histórico de uptime em IPv4.",
+        "Hostinger (~R$ 60/mês com 16 GB RAM) agrada pela simplicidade; GuaraCloud e Coolify eliminam trabalho de sysadmin."
+      ],
+      "cons": [
+        "Oracle na conta free pura quase nunca tem máquina disponível e pode desativar VMs ociosas.",
+        "Hostinger teve relato de 3 quedas em horário comercial (uma de 40 min) sem transparência no suporte.",
+        "Hetzner não tem datacenter no Brasil e sofreu incidentes recorrentes em IPv6.",
+        "Dólar alto com IOF encarece faturas internacionais frente a provedores brasileiros."
+      ],
+      "whenToUse": "Custo zero: Oracle Pay-As-You-Go. Simplicidade em reais: Hostinger ou GuaraCloud. Máxima RAM por real: Contabo ou Hetzner."
     },
     {
       "id": "chatgpt-codex",
-      "name": "ChatGPT / Codex / GPT Image 2",
+      "name": "ChatGPT, Codex e GPT Image 2",
+      "shortName": "ChatGPT / Codex",
       "category": "Modelos de IA",
       "mentions": 44,
-      "sentiment": "Misto / Complementar",
+      "sentiment": "Complementar",
       "sentimentType": "mixed",
-      "summary": "Grande parceiro do Claude no grupo: brilha na geração de imagens realistas e como força de trabalho paralela sem trava de 5 horas.",
+      "tldr": "Ótimo parceiro do Claude para imagens realistas e volume sem trava de 5h; fuja do plano Go.",
+      "summary": "Poucos usam só OpenAI para tudo, mas muita gente mantém uma assinatura junto com o Claude para gerar imagens e tocar tarefas longas em paralelo.",
       "pros": [
-        "GPT Image 2 gera imagens bem mais realistas para capas, anúncios e criativos (muitos chamam a CLI do ChatGPT direto do Claude).",
-        "Assinatura de $100 não tem a trava rígida de 5h que incomoda no Claude Max 5x.",
-        "Combo popular: Claude Opus planeja/orquestra enquanto contas GPT/Codex executam tarefas volumosas."
+        "GPT Image 2 produz capas e criativos mais realistas; membros disparam a CLI do ChatGPT de dentro do Claude.",
+        "Plano de US$ 100 não tem a trava rígida de 5 horas do Claude Max 5x.",
+        "Funciona bem como executor quando o Claude Opus faz o planejamento."
       ],
       "cons": [
-        "Plano ChatGPT Go esgota em poucos minutos no modo Work (não aguenta montar nem um squad básico no OpenBot).",
-        "OpenAI começou a unificar limites entre o chat web e o Codex para barrar automações que abusavam do chat 'infinito'."
+        "ChatGPT Go seca em dois minutos no modo Work e não aguenta configurar um squad básico.",
+        "OpenAI passou a unificar limites entre o chat web e o Codex."
       ],
-      "verdict": "Ótimo complemento ao Claude para imagens (GPT Image 2) e execução em volume — evite o plano Go se for usar em agentes."
+      "whenToUse": "Geração de imagens (plano Plus de US$ 20 já resolve) e execução paralela para poupar cota do Claude."
+    },
+    {
+      "id": "whatsapp-stack",
+      "name": "WhatsApp (API Oficial, WAHA, Evolution, MCP, wacli)",
+      "shortName": "WhatsApp",
+      "category": "Canais",
+      "mentions": 29,
+      "sentiment": "Cuidado",
+      "sentimentType": "warning",
+      "tldr": "Ferramenta não oficial cai fácil em disparo; API oficial protege o número, mas cobra por mensagem.",
+      "summary": "Tema que mais gera medo em iniciantes. O risco real depende de volume e de você estar apenas lendo conversas ou disparando mensagens frias.",
+      "pros": [
+        "API Oficial (Meta ou 360dialog) reduz muito o risco de ban e permite recorrer se algo acontecer.",
+        "WAHA self-hosted e WhatsApp MCP (BrOrlandi) conectam rápido para protótipos e uso moderado.",
+        "wacli sincroniza conversas para busca offline; ler a pasta local do WhatsApp no PC evita risco de envio.",
+        "Evolution API segurou 1 mês sem bloqueio com intervalos aleatórios, horário comercial e opt-out automático."
+      ],
+      "cons": [
+        "Cobrança por mensagem da Meta encarece muito operações com volume alto (360dialog soma ~EUR 50/mês pela coexistência).",
+        "Z-API, Evolution, WAHA e GoWA bloqueiam rápido com disparos em massa ou cadência fixa (tipo a cada 10s)."
+      ],
+      "whenToUse": "Número principal da empresa ou disparo em massa: API oficial. Assistente pessoal para ler grupos: wacli ou MCP só leitura."
     },
     {
       "id": "gemini-flow",
-      "name": "Gemini (Neon / Hydrogen / Flash Lite 3) & Google Flow",
+      "name": "Gemini (Neon, Hydrogen, Flash Lite 3) e Google Flow",
+      "shortName": "Gemini & Flow",
       "category": "Modelos de IA",
       "mentions": 26,
-      "sentiment": "Em Alta",
+      "sentiment": "Aprovado",
       "sentimentType": "positive",
-      "summary": "Ganhando espaço rápido no grupo graças ao Gemini Neon (via Antigravity) para motion/copy, Flash Lite 3 para visão barata e Google Flow para geração de vídeo.",
+      "tldr": "Gemini Neon surpreendeu em motion e menos restrições; Google Flow virou padrão para cenas de vídeo.",
+      "summary": "Quem tinha má impressão de versões antigas do Gemini mudou de ideia ao testar o Neon via Antigravity e o Flash Lite 3 em produção.",
       "pros": [
-        "Gemini Neon (em High, especialmente via Antigravity) elogiado por ser inteligente, ótimo em motion/animação e ter menos guardrails.",
-        "Gemini Flash Lite 3 usado em produção pelo Gabriel no Enxovaly para leitura de fotos de roupas.",
-        "Google Flow é a principal indicação do grupo para gerar cenas de vídeo (usado em operações reais de TikTok Shop).",
-        "Plano estudante do Google One oferece excelente custo-benefício com cotas generosas no Antigravity."
+        "Gemini Neon (em High, via Antigravity) entrega animações, motion e copy com menos travas que o Claude.",
+        "Flash Lite 3 roda em produção no Enxovaly do Gabriel para reconhecer peças de roupa em fotos.",
+        "Google Flow é a escolha mais citada para gerar vídeo em operações de TikTok Shop.",
+        "Plano estudante do Google One entrega cota folgada no Antigravity por valor baixo."
       ],
       "cons": [
-        "Modelos mais antigos do Gemini (ou via app web padrão) geraram frustração em tradução de livros.",
-        "Gemini Neon no modo High consome bastante cota quando usado em tudo."
+        "Modelos antigos (ou uso direto no app web padrão) ainda erram bastante em tradução longa.",
+        "Modo High do Neon consome cota depressa se ficar ligado em tarefas simples."
       ],
-      "verdict": "Excelente segundo provedor para dividir cota com o Claude — especialmente Neon para motion/copy e Google Flow para vídeos."
+      "whenToUse": "Segundo provedor para dividir carga com o Claude, motion/animações (Neon), visão barata (Flash Lite 3) e cenas de vídeo (Flow)."
+    },
+    {
+      "id": "payments-email",
+      "name": "Pagamentos e E-mail (Asaas, Stripe, RevenueCat, Resend)",
+      "shortName": "Pagamentos & E-mail",
+      "category": "Negócio",
+      "mentions": 26,
+      "sentiment": "Aprovado",
+      "sentimentType": "positive",
+      "tldr": "Asaas venceu para começar no Brasil com Pix; Stripe e RevenueCat mandam fora e em apps.",
+      "summary": "Debate bem pé no chão entre quem já processa recorrência em CPF, CNPJ e app stores.",
+      "pros": [
+        "Asaas melhorou bastante, tem Pix parcelado, suporte ágil e portabilidade mais simples de PF para PJ.",
+        "Stripe tem API de primeira para cartão e exterior; RevenueCat resolve assinaturas em iOS e Android.",
+        "Woovi atende Pix direto e Mercado Pago resolve split payment em marketplaces.",
+        "Resend cobre grátis até 3.000 e-mails/mês; MillionSend e AWS SES entram quando o volume cresce."
+      ],
+      "cons": [
+        "Stripe ainda não oferece Pix parcelado no Brasil e deixou membro sem suporte durante ataque de cartões falsos.",
+        "Asaas exige abrir chamado para liberar certas funções (se o código da IA falhar, pode ser trava da conta).",
+        "Gateways pequenos foram desaconselhados por quem roda infoproduto."
+      ],
+      "whenToUse": "SaaS/serviço no Brasil: Asaas. App mobile: RevenueCat. Venda internacional: Stripe. E-mail: Resend no início, MillionSend em escala."
     },
     {
       "id": "t3code",
       "name": "T3 Code",
-      "category": "Dev & Design",
+      "shortName": "T3 Code",
+      "category": "Código",
       "mentions": 22,
-      "sentiment": "Polarizado",
+      "sentiment": "Dividido",
       "sentimentType": "mixed",
-      "summary": "Ferramenta padrão do Gabriel Buzzi Venturi para desenvolvimento e building pontual — mas passou por uma polêmica quente sobre telemetria na semana.",
+      "tldr": "Ágil para construir apps no dia a dia, mas a polêmica de telemetria afastou quem lida com código sensível.",
+      "summary": "Ferramenta favorita do Gabriel para desenvolvimento pontual. Virou assunto quente após vir à tona coleta de dados que contradizia o texto de 'zero telemetry' no site.",
       "pros": [
-        "Fluxo rápido e focado para criar apps e features pontuais, com suporte a MCP para receber tarefas do OpenBot.",
-        "Aprovado por quem já se adaptou ao fluxo de desenvolvimento assistido com múltiplos agentes."
+        "Fluxo direto para criar apps e features rápidas, integrável ao OpenBot via MCP.",
+        "Quem já usa diariamente gosta da velocidade e seguiu usando após a resposta do criador."
       ],
       "cons": [
-        "Polêmica de coleta de dados não-anônimos contradizendo o aviso de 'zero telemetry' no site gerou desconfiança em empresas que exigem ZDR.",
-        "Justificativa inicial sem toggle de opt-out incomodou parte da comunidade.",
-        "Não instala em máquinas mais antigas (ex.: Mac Mini i7 Intel) e tem curva de adaptação para quem vem do Claude Code."
+        "Coleta de dados sem toggle de opt-out gerou desconfiança para uso corporativo ou empresas que exigem ZDR.",
+        "Não roda em máquinas antigas como Mac Mini Intel i7.",
+        "Quem já tem memória muscular no Claude Code sente atrito para trocar."
       ],
-      "verdict": "Ótimo para building ágil pessoal, mas quem trabalha com código corporativo sensível tem preferido Orca ou Claude Code puro."
+      "whenToUse": "Projetos pessoais e protótipos rápidos. Para código de empresa ou clientes com regra de privacidade, prefira Orca ou Claude Code."
     },
     {
       "id": "orca",
       "name": "Orca (ADE)",
-      "category": "Dev & Design",
+      "shortName": "Orca",
+      "category": "Código",
       "mentions": 18,
-      "sentiment": "Consenso Positivo",
+      "sentiment": "Aprovado",
       "sentimentType": "positive",
-      "summary": "Favorito de quem precisa rodar várias tarefas de código em paralelo sem misturar contextos — ganhou ainda mais força após a polêmica do T3 Code.",
+      "tldr": "Melhor opção do grupo para rodar 4 ou 5 tarefas de programação em paralelo sem bagunçar contexto.",
+      "summary": "Ganhou espaço entre os devs que precisavam de paralelismo real no trabalho e entre quem saiu do T3 Code depois do episódio de telemetria.",
       "pros": [
-        "Melhor experiência de paralelismo (4–5 tasks simultâneas) sem bagunçar contexto entre sessões.",
-        "Novo recurso de AI Teammates e suporte a remote nodes (como sandboxes guara.run / boat.dev).",
-        "Pode ser acionado via MCP pelo próprio OpenBot ou comandado pelo MausBot."
+        "Aguenta várias tasks de código simultâneas mantendo cada contexto isolado.",
+        "Recurso de AI Teammates e suporte a remote nodes (como guara.run e boat.dev).",
+        "Pode ser acionado via MCP pelo OpenBot ou comandado pelo MausBot."
       ],
       "cons": [
-        "Focado em desenvolvimento (ADE), não substitui sozinho um hub de operação multi-canal para times não técnicos."
+        "Feito para programação; não substitui um painel operacional para atendimento ou marketing."
       ],
-      "verdict": "Escolha mais citada por devs do grupo para desenvolvimento paralelo pesado."
+      "whenToUse": "Desenvolvimento pesado em paralelo e fluxos de engenharia de software."
+    },
+    {
+      "id": "voice-tools",
+      "name": "Voz para texto (Wispr Flow, Hex, Handy, FluidVoice)",
+      "shortName": "Voz para texto",
+      "category": "Produtividade",
+      "mentions": 17,
+      "sentiment": "Aprovado",
+      "sentimentType": "positive",
+      "tldr": "Falar virou o jeito padrão de dar contexto aos bots; Hex é grátis, mas mistura PT/EN para alguns.",
+      "summary": "Como o ditado nativo do OpenBot é fraco, quase todo mundo instalou um app dedicado de voz para texto.",
+      "pros": [
+        "Wispr Flow continua sendo o mais confiável em português.",
+        "Hex é gratuito, rápido e tem app no celular (Gabriel migrou para ele).",
+        "Handy e FluidVoice (open source) são ótimas opções grátis para PC e celular."
+      ],
+      "cons": [
+        "Hex misturou português e inglês na mesma frase para vários usuários, fazendo parte da turma voltar ao Wispr.",
+        "Wispr Flow pago e Willow pesam no orçamento mensal."
+      ],
+      "whenToUse": "Teste Hex ou Handy primeiro (custo zero). Se o Hex começar a misturar idiomas, vá de Wispr Flow ou FluidVoice."
     },
     {
       "id": "claude-duet",
       "name": "Claude Duet",
-      "category": "Orquestradores & Bots",
+      "shortName": "Claude Duet",
+      "category": "Orquestradores",
       "mentions": 16,
-      "sentiment": "Em Teste",
+      "sentiment": "Em teste",
       "sentimentType": "mixed",
-      "summary": "Novo agente proativo da Anthropic em research preview liberado no Brasil durante a semana — gerou hype pelos resets bônus, mas dividiu opiniões na prática.",
+      "tldr": "Vale entrar na fila pelos 1 a 3 resets grátis no Claude; como produto ainda é cru e queima tokens.",
+      "summary": "Novo agente proativo da Anthropic em preview que começou a liberar no Brasil nesta semana.",
       "pros": [
-        "Entrar na waitlist/aceite rendeu de 1 a 3 resets extras de uso no Claude (motivo suficiente para se inscrever).",
-        "Extremamente proativo: chegou a pedir permissão no navegador e resolver um CAPTCHA sozinho para criar conta.",
-        "Já herda skills, conectores e contexto do ecossistema Claude Desktop."
+        "Aceite na waitlist liberou de 1 a 3 resets extras de uso na conta Claude.",
+        "Conseguiu pedir acesso ao navegador e resolver um CAPTCHA sozinho para criar conta.",
+        "Já puxa skills e conectores do Claude Desktop."
       ],
       "cons": [
-        "Preso 100% no Opus — queima a cota de tokens muito rápido (teve membro queimando 1 reset inteiro em minutos).",
-        "Sem suporte nativo a múltiplos modelos e sem webhook autônomo entre agentes (exige gambiarras com Slack + Notion).",
-        "Interface escondida na barra lateral do modo chat do Claude Desktop confundiu novos testadores."
+        "Trabalha preso 100% no Opus e consome um reset inteiro em minutos.",
+        "Não suporta múltiplos modelos nem webhooks nativos entre agentes (precisa de Slack + Notion no meio).",
+        "Fica escondido na barra lateral do modo chat do Claude Desktop."
       ],
-      "verdict": "Vale entrar na fila pelos resets e para acompanhar o futuro da Anthropic, mas hoje ainda não substitui o OpenBot."
+      "whenToUse": "Entre na fila de espera pelos resets e para testar o conceito; ainda não substitui OpenBot em produção."
     },
     {
       "id": "hermes",
       "name": "Hermes",
-      "category": "Orquestradores & Bots",
+      "shortName": "Hermes",
+      "category": "Orquestradores",
       "mentions": 15,
-      "sentiment": "Consenso Positivo (Técnico)",
+      "sentiment": "Aprovado (Técnico)",
       "sentimentType": "positive",
-      "summary": "Considerado por vários veteranos o motor mais robusto em produção — aguardado com expectativa pelo redesign de interface e app mobile.",
+      "tldr": "Motor mais elogiado para produção, mas interface atual trava iniciantes; todos esperam o redesign.",
+      "summary": "Quem presta consultoria e mantém bots em clientes reais cita o Hermes como mais sólido que o OpenClaw, apesar da usabilidade difícil.",
       "pros": [
-        "Muito estável em produção e já usado em clientes reais por consultores do grupo.",
-        "Superior ao OpenClaw na experiência de quem opera servidores em produção.",
-        "Dá para combinar o runner do Hermes por baixo com a UI do OpenBot por cima."
+        "Estável em produção com memória, acessos e MCPs rodando em clientes reais.",
+        "Dá para usar o runner do Hermes por baixo da interface do OpenBot.",
+        "Redesign de interface e app mobile estão a caminho."
       ],
       "cons": [
-        "Interface atual amplamente criticada ('UI ruim', difícil de configurar perfis diferentes).",
-        "Não recomendado para iniciantes no momento — curva técnica alta até sair a nova interface."
+        "Interface atual amplamente criticada e trabalhosa para configurar perfis diferentes.",
+        "Migrar do OpenBot para o Hermes hoje é duro para quem não é técnico."
       ],
-      "verdict": "Potência máxima para quem já tem base técnica; iniciantes devem ficar no OpenBot e ficar de olho no redesign."
+      "whenToUse": "Para perfis técnicos rodando produção em clientes. Iniciantes devem ficar no OpenBot até sair a nova UI do Hermes."
+    },
+    {
+      "id": "grokbot",
+      "name": "Grok e GrokBot",
+      "shortName": "GrokBot",
+      "category": "Orquestradores",
+      "mentions": 14,
+      "sentiment": "Dividido",
+      "sentimentType": "mixed",
+      "tldr": "Serve para quem já tem contexto montado em uso pequeno; perde em flexibilidade para o OpenBot.",
+      "summary": "Muitos alunos começaram no GrokBot antes do OpenBot. Quem tem poucos bots manteve, mas operações maiores estão migrando.",
+      "pros": [
+        "Assinatura de US$ 100 não tem a trava de 5 horas do Claude.",
+        "Bom custo de continuidade para quem já investiu semanas afinando contexto."
+      ],
+      "cons": [
+        "Relatos de agentes esquecendo regras antigas ao receber instruções novas.",
+        "Ambiente gerenciado bloqueia portas de e-mail (993 e 465).",
+        "Menos fluido que o OpenBot quando o time cresce para vários bots."
+      ],
+      "whenToUse": "Mantenha se já estiver estável em poucos bots. Para começar do zero ou escalar squads, vá de OpenBot."
     },
     {
       "id": "agentes-chat",
       "name": "Agentes.chat",
-      "category": "Orquestradores & Bots",
+      "shortName": "Agentes.chat",
+      "category": "Orquestradores",
       "mentions": 12,
-      "sentiment": "Polarizado",
+      "sentiment": "Dividido",
       "sentimentType": "mixed",
-      "summary": "Proposta estilo 'Slack com bots' que se destaca para trabalho em equipe humano + IA, mas enfrentou dores de crescimento em performance.",
+      "tldr": "Excelente quando vários humanos e bots trabalham nos mesmos canais; sofreu com lentidão recente.",
+      "summary": "Formato parecido com Slack + Wiki por projeto. Faz muito sentido para agências com equipe, mas enfrentou instabilidades no cloud e relatos de lentidão.",
       "pros": [
-        "Workspace colaborativo: sócios, equipe dev/comercial e bots conversam juntos nos mesmos canais.",
-        "Recurso de Wiki por projeto mantém regras e contextos separados sem duplicar todos os agentes.",
-        "Integração com iPhone/Android permite que agentes testem apps mobile diretamente.",
-        "Equipe ativa ouvindo feedback e corrigindo bugs."
+        "Permite juntar sócios, devs, comercial e bots no mesmo workspace.",
+        "Wiki por canal guarda regras específicas de cada cliente sem duplicar todos os agentes.",
+        "Integração com iPhone e Android para agentes testarem apps mobile.",
+        "Time de suporte ativo corrigindo problemas rápido."
       ],
       "cons": [
-        "Instabilidades recentes na versão cloud e relatos de lentidão até em self-hosted (VPS 8GB e Mac M4 24GB).",
-        "Visual criticado por parte do grupo como datado frente ao OpenBot.",
-        "Alguns usuários tiveram dificuldade ao conectar contas de planos de IA."
+        "Instabilidade recente no cloud e casos de demora de 10 minutos até em self-hosted (VPS 8 GB e Mac M4).",
+        "Visual criticado por parte do grupo como antigo.",
+        "Alguns usuários travaram ao conectar planos de IA."
       ],
-      "verdict": "Brilha em agências e times onde vários humanos precisam interagir nos mesmos canais com os bots."
-    },
-    {
-      "id": "grokbot",
-      "name": "Grok / GrokBot",
-      "category": "Orquestradores & Bots",
-      "mentions": 14,
-      "sentiment": "Misto",
-      "sentimentType": "mixed",
-      "summary": "Porta de entrada de muitos membros antes do OpenBot; segue útil para quem já tem contexto treinado, mas perde em flexibilidade.",
-      "pros": [
-        "Assinatura de $100 sem a trava de 5h do Claude.",
-        "Funciona bem para quem já investiu tempo treinando contexto e tem uso controlado.",
-        "Integra bem com soluções como LigLife para atendimento."
-      ],
-      "cons": [
-        "Relatos de agentes 'esquecendo' regras antigas conforme novas instruções são adicionadas.",
-        "Bloqueio de portas de e-mail (993 e 465) no ambiente gerenciado travou integrações.",
-        "OpenBot já superou em fluidez, app e organização multi-agente segundo vários ex-usuários."
-      ],
-      "verdict": "Se já está rodando redondinho em uso controlado, pode manter; para operações novas com vários bots, OpenBot vence."
-    },
-    {
-      "id": "mausbot-compozy",
-      "name": "MausBot & Compozy",
-      "category": "Orquestradores & Bots",
-      "mentions": 9,
-      "sentiment": "Nicho / Técnico",
-      "sentimentType": "mixed",
-      "summary": "Alternativas para alto volume de execução autônoma que apareceram nas comparações avançadas do grupo.",
-      "pros": [
-        "MausBot foi elogiado por potência e capacidade de comandar o Orca de forma autônoma.",
-        "Compozy (que tem contribuidor no próprio grupo!) foi recomendado para grandes volumes de implementação."
-      ],
-      "cons": [
-        "MausBot tem UI/usabilidade criticada e maior consumo de tokens operando direto.",
-        "Outros membros que testaram o MausBot acharam inferior ao OpenBot no dia a dia."
-      ],
-      "verdict": "Vale explorar se você busca automação pesada de código; para operação geral, fique nos líderes."
-    },
-    {
-      "id": "whatsapp-stack",
-      "name": "WhatsApp: API Oficial vs. WAHA / Evolution / MCP / wacli",
-      "category": "WhatsApp & Canais",
-      "mentions": 29,
-      "sentiment": "Alerta Estratégico",
-      "sentimentType": "warning",
-      "summary": "Um dos temas mais sensíveis da semana: como automatizar atendimento e leitura de grupos sem perder o número.",
-      "pros": [
-        "API Oficial (Meta / 360dialog): risco de banimento muito menor e mais fácil de recorrer; ideal para empresas e disparos em massa.",
-        "WAHA self-hosted com MCP e WhatsApp MCP Local (BrOrlandi): integração rápida sem burocracia para testes e uso moderado.",
-        "wacli (criador do OpenClaw): sincroniza base local para buscas offline — seguro quando usado só para leitura.",
-        "Evolution API com regras anti-ban (intervalos aleatórios, horário comercial, opt-out) segurou 1 mês sem quedas."
-      ],
-      "cons": [
-        "API Oficial cobra por mensagem ('imposto Meta' chegou a equivaler ao custo de um funcionário para quem tem alto volume; coexistência via 360dialog ~€50/mês + disparos).",
-        "Ferramentas não oficiais (Z-API, Evolution, WAHA, GoWA) caem rápido se fizer disparo em massa ou cadência robótica (ex.: fixo a cada 10s)."
-      ],
-      "verdict": "Disparo em massa ou número crítico da empresa → API Oficial. Leitura/assistente pessoal → wacli, pasta local ou MCP com uso humano."
-    },
-    {
-      "id": "vps-infra",
-      "name": "VPS & Infra: Oracle Free, Hostinger, Contabo, Hetzner e PaaS",
-      "category": "Infra & VPS",
-      "mentions": 98,
-      "sentiment": "Debate Intenso",
-      "sentimentType": "positive",
-      "summary": "4 GB de RAM já sobram para rodar OpenBot + projetos pequenos, mas escolher o provedor certo depende de preço, uptime e latência BR.",
-      "pros": [
-        "Oracle Always Free (Pay-As-You-Go): 12–24 GB RAM, 2–4 vCPU e 200 GB disco por R$ 0/mês com ping em SP.",
-        "Contabo: melhor custo por GB de RAM (€5,50 planos básicos até R$ 90–130 por 24 GB RAM / 8 vCPU).",
-        "Hetzner: €3,69–€5/mês, elogiada por anos sem queda em IPv4 (mesmo quando AWS/Cloudflare caíram).",
-        "Hostinger: interface simples, planos de ~R$ 60/mês (4 vCPU, 16 GB RAM) e ótima estabilidade para vários membros.",
-        "PaaS (GuaraCloud, Railway, Coolify na VPS): zero trabalho de sysadmin; preços em reais sem IOF."
-      ],
-      "cons": [
-        "Oracle no plano free puro quase nunca tem vaga e pode reclamar VMs ociosas — exige upgrade Pay-As-You-Go com pré-autorização estornada de ~US$ 100.",
-        "Hostinger recebeu relatos duros de 3 quedas em horário comercial (uma de 40 min) sem transparência do suporte.",
-        "Hetzner não tem datacenter no Brasil e teve incidentes recentes de roteamento em IPv6.",
-        "Dólar alto + IOF encarece provedores gringos frente a opções nacionais."
-      ],
-      "verdict": "Quer custo zero e tem cartão para validar? Oracle Pay-As-You-Go. Quer simplicidade/BR? Hostinger ou GuaraCloud. Quer máxima RAM por real? Contabo ou Hetzner."
-    },
-    {
-      "id": "voice-tools",
-      "name": "Voz-para-Texto: Wispr Flow vs. Hex vs. Handy vs. FluidVoice",
-      "category": "Voz & Mídia",
-      "mentions": 17,
-      "sentiment": "Consenso Positivo",
-      "sentimentType": "positive",
-      "summary": "Falar em vez de digitar virou padrão no grupo para passar contexto detalhado aos agentes sem perder velocidade.",
-      "pros": [
-        "Wispr Flow: referência em precisão em português — quem testou e saiu muitas vezes acabou voltando.",
-        "Hex: gratuito, muito rápido e tem app mobile (adotado pelo Gabriel Buzzi Venturi).",
-        "Handy e FluidVoice: alternativas gratuitas muito elogiadas no PC e celular.",
-        "Willow: excelente qualidade de transcrição."
-      ],
-      "cons": [
-        "Hex apresentou um bug curioso de transcrever 'bilíngue' misturando português e inglês na mesma frase ('igual paulista').",
-        "Willow e planos pagos do Wispr Flow pesam no bolso.",
-        "Ditado nativo do OpenBot ainda é fraco."
-      ],
-      "verdict": "Comece testando Hex ou Handy (grátis). Se o Hex misturar inglês no seu PT-BR, vá de Wispr Flow ou FluidVoice."
-    },
-    {
-      "id": "payments-email",
-      "name": "Pagamentos & E-mail: Stripe, Asaas, RevenueCat, Resend e MillionSend",
-      "category": "Pagamentos & E-mail",
-      "mentions": 26,
-      "sentiment": "Consenso Positivo",
-      "sentimentType": "positive",
-      "summary": "Boas práticas reais de monetização (BR e gringa) e envio de e-mails transacionais/marketing.",
-      "pros": [
-        "Asaas: evoluiu muito, aceita PF com portabilidade simples para PJ, tem Pix parcelado e suporte ágil.",
-        "Stripe: produto técnico imbatível para cartão e vendas internacionais; RevenueCat é padrão para assinaturas in-app.",
-        "Woovi (Pix) e Mercado Pago (split payment para marketplaces/RMT) cobrem casos específicos no BR.",
-        "Resend (grátis até 3.000 e-mails/mês) para baixo volume; MillionSend ou AWS SES para alto volume; Cloudflare Workers lançou disparo de e-mail."
-      ],
-      "cons": [
-        "Stripe ainda não tem Pix nativo/parcelado no BR e tem suporte difícil (membro sofreu ataque de cartões falsos sem apoio rápido).",
-        "Asaas exige pedir ao suporte para liberar certas funções (se a IA travar na integração, pode ser bloqueio de conta).",
-        "Alerta geral da galera: fuja de gateways pequenos/desconhecidos para infoproduto — dor de cabeça garantida."
-      ],
-      "verdict": "Começando no BR (PF/Pix/recorrência) → Asaas. App mobile → RevenueCat. Internacional → Stripe. E-mail → Resend (início) ou MillionSend (escala)."
+      "whenToUse": "Agências e empresas onde várias pessoas humanas interagem nos mesmos canais junto com os bots."
     },
     {
       "id": "econ-models",
-      "name": "Modelos Econômicos: DeepSeek & GLM 5.3 Flash",
+      "name": "DeepSeek e GLM 5.3 Flash",
+      "shortName": "DeepSeek & GLM",
       "category": "Modelos de IA",
       "mentions": 11,
-      "sentiment": "Bom para Fallback",
+      "sentiment": "Complementar",
       "sentimentType": "mixed",
-      "summary": "Usados como camada barata/gratuita para subagentes, classificação de dados e plano B quando a cota principal acaba.",
+      "tldr": "Bons como plano B e subagentes baratos; mais lentos e evitados em dados corporativos sensíveis.",
+      "summary": "Entram como camada de economia em roteadores multi-modelo ou quando a cota do Claude zera no meio do dia.",
       "pros": [
-        "DeepSeek tem tier gratuito generoso no OpenBot e consome quase nada no OpenCode Go ($10/mês).",
-        "GLM 5.3 Flash entrega ótimo resultado para subagentes com custo baixíssimo.",
-        "Ideais para compor roteadores multi-modelo (pago → free → local)."
+        "DeepSeek tem tier gratuito generoso no OpenBot e gasta quase nada no OpenCode Go (US$ 10/mês).",
+        "GLM 5.3 Flash entrega bom resultado em subagentes pagando muito pouco."
       ],
       "cons": [
-        "DeepSeek é visivelmente mais lento que Claude/Gemini.",
-        "Empresas e devs mais rígidos evitam provedores chineses por políticas de retenção de dados (falta de ZDR)."
+        "DeepSeek responde mais devagar do que Claude e Gemini.",
+        "Membros corporativos evitam provedores chineses por política de retenção de dados (ausência de ZDR)."
       ],
-      "verdict": "Ótimos para tarefas secundárias, subagentes de baixo risco e fallback de emergência — evite enviar dados sensíveis de clientes."
+      "whenToUse": "Subagentes de triagem, classificação e fallback de emergência sem dados confidenciais de clientes."
+    },
+    {
+      "id": "mausbot-compozy",
+      "name": "MausBot e Compozy",
+      "shortName": "MausBot & Compozy",
+      "category": "Orquestradores",
+      "mentions": 9,
+      "sentiment": "Nicho",
+      "sentimentType": "mixed",
+      "tldr": "Opções técnicas para alto volume autônomo; opiniões divididas sobre usabilidade e consumo.",
+      "summary": "Citados por usuários avançados buscando autonomia maior em implementação de código.",
+      "pros": [
+        "MausBot foi elogiado por comandar o Orca com autonomia.",
+        "Compozy (com contribuidor presente no grupo) aguenta alto volume de implementações."
+      ],
+      "cons": [
+        "MausBot tem interface confusa e consome mais tokens operando direto.",
+        "Outros testadores acharam o MausBot inferior ao OpenBot na rotina."
+      ],
+      "whenToUse": "Apenas se você já domina a base e precisa escalar implementação autônoma de código."
     }
   ],
   "faqs": [
@@ -382,385 +417,456 @@
       "id": "faq-openbot-vs-code",
       "category": "Arquitetura",
       "question": "Por que usar OpenBot se já tenho Claude Code, T3 Code ou Orca?",
+      "tldr": "Ferramentas de código são para construir features; OpenBot é para manter agentes operando 24/7.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Hian Lucas"],
-      "answer": "Porque eles resolvem papéis diferentes. T3 Code, Orca e Claude Code são ótimos para 'building' pontual e desenvolvimento pesado de código. Já o OpenBot brilha na operação contínua: você monta uma equipe de agentes com memórias, instruções e acessos próprios que conversam entre si, rodam rotinas agendadas, trabalham em fila paralela e podem ser controlados pelo app no celular — inclusive acionando o T3 Code ou Orca via MCP quando precisarem codar."
+      "answer": "T3 Code, Orca e Claude Code funcionam melhor quando você está construindo código pontual ou rodando várias tarefas de desenvolvimento em paralelo. O OpenBot resolve o lado operacional: agentes com memória própria que conversam entre si, seguem rotinas agendadas, organizam filas e respondem no app de celular. Você pode até mandar o OpenBot acionar o T3 Code ou o Orca via MCP na hora de programar."
+    },
+    {
+      "id": "faq-usage-billing",
+      "category": "Custos",
+      "question": "Apareceu um valor alto em 'Usage' no OpenBot. Vou ter que pagar por fora?",
+      "tldr": "Não. Se você conectou sua assinatura do Claude ou GPT, o número é só uma simulação de quanto custaria via API.",
+      "answeredBy": ["Guilherme Santos", "Matheus Rufino", "Cezar Praxedes"],
+      "answer": "Aquele valor em dólares assusta no começo, mas não gera cobrança extra quando o provedor é sua assinatura mensal (Claude Pro/Max, ChatGPT Plus/Pro, Gemini). Ele só mostra quanto aquele volume custaria se você estivesse pagando token avulso por API. A recomendação unânime do grupo é conectar sua assinatura e evitar comprar créditos diretos no OpenBot."
+    },
+    {
+      "id": "faq-save-tokens",
+      "category": "Custos",
+      "question": "Como parar de estourar o limite de 5 horas do Claude?",
+      "tldr": "Use Opus só em gerentes, código e vídeo; jogue o resto em Sonnet, Haiku ou Gemini e nunca suba PDF cru.",
+      "answeredBy": ["Gabriel Buzzi Venturi", "Guilherme Bueno", "Hugo", "Guilherme Santos", "Nicolas Novis"],
+      "answer": "Cinco medidas que resolveram na prática: 1) Deixe Opus (Medium ou High) nos agentes gestores, programação e edição; passe roteiros e pesquisas para Sonnet; coloque suporte em Haiku ou DeepSeek. 2) Cadastre modelos ou contas de backup no OpenBot para a fila não travar. 3) Desligue rotinas pesadas durante a madrugada. 4) Converta PDFs longos para Markdown ou leia via skill em Python, porque PDF cru devora cota. 5) Reduza a janela de contexto para 200k se o modelo começar a perder qualidade em 400k."
     },
     {
       "id": "faq-whatsapp-ban",
       "category": "WhatsApp",
-      "question": "Vou perder meu número do WhatsApp se conectar um agente? API Oficial ou não oficial?",
+      "question": "Vou perder meu número do WhatsApp conectando um agente?",
+      "tldr": "Disparo em massa em API não oficial derruba o número. Para empresa, vá de API oficial; para leitura pessoal, wacli ou base local.",
       "answeredBy": ["Thales", "Matheus", "Marcus Neves", "CarolT", "Gabriel"],
-      "answer": "O risco de bloqueio vem quase sempre de ferramentas não oficiais (Z-API, Evolution, WAHA, GoWA) usadas para disparo em massa ou com padrão robótico (ex.: mandar mensagem exata a cada 10s). Para atendimento empresarial crítico ou envios em massa (ex.: 2.000 contatos), a API Oficial da Meta é o caminho seguro — embora mais burocrática e cobrada por mensagem. Para uso pessoal de leitura/organização, wacli (leitura offline) ou ler a base local do WhatsApp no PC tem risco mínimo. Quem opera na Evolution aplica regras anti-ban: intervalos aleatórios, horário comercial e parada imediata ao pedido de opt-out."
-    },
-    {
-      "id": "faq-usage-billing",
-      "category": "Custos & Tokens",
-      "question": "Apareceu um valor alto em 'Usage' no OpenBot — vou ter que pagar isso por fora?",
-      "answeredBy": ["Guilherme Santos", "Matheus Rufino", "Cezar Praxedes"],
-      "answer": "Não! Se você conectou sua assinatura do Claude, ChatGPT ou Gemini no OpenBot, aquele valor em dólares é apenas um demonstrativo de quanto o uso custaria se você estivesse pagando por API direta. Ele já está coberto pela sua assinatura mensal. Aliás, o consenso do grupo é nunca depender dos créditos próprios do OpenBot nem de API paga avulsa — conecte sua assinatura (e, se tiver Claude Max/Ultra, aproveite os créditos bônus de API para sistemas externos usando Haiku)."
-    },
-    {
-      "id": "faq-save-tokens",
-      "category": "Custos & Tokens",
-      "question": "Estou estourando o limite de 5h do Claude muito rápido. Como fazer os tokens renderem?",
-      "answeredBy": ["Gabriel Buzzi Venturi", "Guilherme Bueno", "Hugo", "Guilherme Santos", "Nicolas Novis"],
-      "answer": "Cinco ajustes práticos citados pela galera: (1) Distribua modelos por função — Opus (Medium/High) só para agentes 'gestores', código e edição de vídeo; Sonnet para roteiros/pesquisas; Haiku, Gemini Pro ou DeepSeek/GLM para suporte e rotinas simples. (2) Configure modelos/contas de backup no OpenBot para continuar automaticamente se uma cota bater o teto. (3) Limite horários das rotinas (desligue de madrugada). (4) Nunca jogue PDFs pesados crus no chat — converta para Markdown ou use uma skill em Python para ler o PDF. (5) Teste limitar a janela de contexto para 200k em vez de 400k: economiza e evita o modelo 'ficar burro'."
+      "answer": "Os bloqueios acontecem principalmente com ferramentas não oficiais (Z-API, Evolution, WAHA, GoWA) fazendo disparos em massa ou em intervalos fixos de robô (tipo 1 mensagem a cada 10s). Para atendimento empresarial crítico ou listas de 2.000 contatos, a API Oficial da Meta custa por mensagem, mas protege o chip e permite contestar bloqueios. Se você só quer ler e resumir seus próprios grupos sem enviar, o wacli (sincronização offline) ou a leitura da pasta local do WhatsApp no PC tem risco bem baixo."
     },
     {
       "id": "faq-which-vps",
-      "category": "Infra & VPS",
-      "question": "O OpenBot para quando desligo o PC? Qual VPS escolher para rodar 24/7?",
+      "category": "Infraestrutura",
+      "question": "O OpenBot para quando desligo o PC? Qual VPS vale a pena?",
+      "tldr": "Sim, no modo local ele desconecta. Uma VPS de 4 GB já aguenta; Oracle Free, Contabo e Hostinger são as mais usadas.",
       "answeredBy": ["Rodrigo Ribeiro", "Elvis Serrão", "Pedro Afonso", "Douglas Noronha", "Washington (GuaraCloud)"],
-      "answer": "Sim — se o executor estiver no seu computador local, ele desconecta quando a máquina dorme ou desliga. Para rodar 24/7, 4 GB de RAM já dão com folga para o OpenBot + projetos leves. Principais escolhas da comunidade: Oracle Always Free (12–24 GB RAM grátis ativando Pay-As-You-Go com pré-autorização estornada no cartão), Contabo (€5,50 nos planos de entrada até ~R$ 90–130 por 24 GB RAM), Hostinger (~R$ 60/mês com 16 GB RAM e setup fácil), Hetzner (€3,69–€5/mês, excelente uptime em IPv4 fora do BR) ou PaaS como GuaraCloud/Railway/Coolify para não precisar administrar Linux."
+      "answer": "Enquanto o executor rodar na sua máquina pessoal, fechar o notebook pausa os agentes. Para rodar 24/7, 4 GB de RAM já dão folga para o OpenBot e projetos leves. Opções mais citadas: Oracle Always Free ativando Pay-As-You-Go (12 a 24 GB RAM por R$ 0/mês), Contabo (EUR 5,50 nos planos menores até R$ 90 a R$ 130 por 24 GB), Hostinger (~R$ 60/mês com 16 GB), Hetzner (EUR 3,69 a EUR 5/mês, ótima em IPv4 fora do Brasil) e PaaS como GuaraCloud, Railway ou Coolify para não administrar servidor na mão."
     },
     {
       "id": "faq-multi-project",
       "category": "Arquitetura",
-      "question": "Como organizar vários projetos ou clientes sem os bots misturarem o contexto?",
+      "question": "Como organizar vários projetos ou clientes sem misturar contexto?",
+      "tldr": "Compartilhe especialistas de dev/conteúdo com 1 canal ou pasta por cliente, mas mantenha o suporte 100% isolado.",
       "answeredBy": ["CarolT", "Kazan", "Rafael Silva", "Gabriel", "Vicente Mourão"],
-      "answer": "O grupo converge em um modelo híbrido: (1) Separe pastas/canais e documentação (Wiki ou pasta Shared/<Empresa>) por projeto ou cliente. (2) Compartilhe especialistas de desenvolvimento e conteúdo atrás de um Coordenador/Maestro, passando o contexto daquele cliente a cada demanda. (3) Isole 100% os agentes de Suporte/Atendimento (1 agente exclusivo por cliente/projeto) para zerar risco de vazar dados entre empresas. (4) Só crie um novo agente fixo quando precisar de conta, login ou memória própria — o resto vira script, skill, rotina ou subagente temporário."
+      "answer": "O formato que melhor escala sem multiplicar dezenas de bots: crie uma pasta ou canal (com Wiki ou pasta Shared/<Empresa>) para cada projeto, mantendo ali promoções, regras e histórico. Compartilhe o time de desenvolvimento e conteúdo atrás de um coordenador que injeta o contexto do cliente certo em cada tarefa. Só isole 1 agente exclusivo por cliente em operações críticas como suporte ao consumidor, onde vazar um dado entre empresas seria grave."
     },
     {
       "id": "faq-forgetting-rules",
       "category": "Arquitetura",
-      "question": "Meu bot 'esquece' regras antigas quando adiciono instruções novas. Como resolver?",
+      "question": "Meu bot esquece regras antigas quando adiciono instruções novas. O que faço?",
+      "tldr": "Adicione trava contra sobrescrita, mantenha um arquivo curto de estado, use RAG para FAQ e transforme erros em script.",
       "answeredBy": ["Yuri Reis", "Kazan"],
-      "answer": "Quatro medidas complementares: (1) Adicione um guardrail explícito nas instruções ('nunca sobrescreva regras anteriores sem autorização expressa'). (2) Mantenha o contexto curto usando um arquivo de estado enxuto (ESTADO.md) e um 'Segundo Cérebro' estruturado (Método Karpathy) em vez de empilhar tudo no chat. (3) Para FAQs e regras detalhadas de suporte, monte um RAG dedicado. (4) Transforme erros recorrentes em checagens automáticas via script (como o checar_entrega.py do guia do Kazan) em vez de depender só de texto no prompt."
+      "answer": "Quando o prompt vira um textão longo, o modelo passa a ignorar partes antigas. Quatro ajustes resolvem isso: 1) Inclua um guardrail explícito ('não sobrescreva regras anteriores sem autorização'). 2) Mantenha um arquivo curto de estado (ESTADO.md com até 3.000 caracteres) e uma base separada estilo Segundo Cérebro (Método Karpathy). 3) Para FAQs de suporte, troque instruções longas por um RAG. 4) Transforme erros recorrentes em checagem de código (como o checar_entrega.py do Kazan)."
     },
     {
       "id": "faq-webhooks",
-      "category": "Infra & VPS",
-      "question": "Como receber Webhooks no OpenBot (na VPS ou rodando local)?",
+      "category": "Infraestrutura",
+      "question": "Como receber webhooks no OpenBot (VPS vs. máquina local)?",
+      "tldr": "A versão 0.78+ já tem webhook nativo. Na VPS basta expor a rota; no PC local, Tailscale Funnel substitui o ngrok.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Wellington", "Emmanuel"],
-      "answer": "Na versão 0.78+ o OpenBot já conta com suporte nativo a webhooks. Em uma VPS, você pode pedir ao próprio agente para criar a rota, gerar a chave secreta e expor a URL pública. Em servidor local, o Gabriel não recomenda expor porta ao mundo se você não for técnico; mas para quem precisa, o Tailscale Funnel ('tailscale funnel 3000') substitui o ngrok gratuitamente com URL HTTPS pública — apenas dedique uma porta exclusiva ao webhook para não expor seu painel privado."
+      "answer": "Na VPS você pode pedir ao próprio agente para criar a rota, gerar a chave secreta e entregar a URL pública. Rodando em casa, o Gabriel não recomenda expor porta para a internet se você não domina segurança. Para quem é técnico, o comando 'tailscale funnel 3000' cria uma URL HTTPS pública grátis sem abrir porta no roteador. Apenas coloque o webhook em uma porta separada do seu painel privado."
     },
     {
       "id": "faq-images-video",
-      "category": "Conteúdo & Mídia",
-      "question": "Claude não gera imagem — como vocês criam capas, criativos e vídeos animados?",
+      "category": "Mídia",
+      "question": "Claude não gera imagem. Como vocês fazem capas, criativos e vídeos?",
+      "tldr": "Claude chama a CLI do ChatGPT (GPT Image 2) para imagens; vídeos saem com Remotion, Opus 5.5, Google Flow e ElevenLabs.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Hian Lucas", "Guilherme Bueno", "Rodrigo Ribeiro", "Wes"],
-      "answer": "Para imagens e capas, o truque mais usado é conectar o Claude à CLI do ChatGPT (plano de $20 já resolve) ou usar a API do GPT Image 2; o Gabriel também gera a imagem base e pede para o Claude finalizar o layout da capa em HTML. Para vídeos e motion: Remotion + Remocn + Edits MCP com Opus 5.5 ou Gemini Neon (High); Google Flow para cenas geradas por IA; ElevenLabs (~R$ 30/mês no básico) conectado via MCP para narração/clonagem de voz; e Blender para 3D mais realista."
+      "answer": "Para imagens e capas, o fluxo mais comum é deixar o Claude acionar a CLI do ChatGPT (assinatura de US$ 20 já basta) ou a API do GPT Image 2; o Gabriel também gera a arte base e manda o Claude montar tipografia e acabamento em HTML. Em vídeo: Remotion + Remocn + Edits MCP para motion; Opus 5.5 Max ou Gemini Neon (High) na direção; Google Flow para cenas geradas; e ElevenLabs (~R$ 30/mês no plano básico via MCP) para voz."
     },
     {
       "id": "faq-social-accounts",
-      "category": "Conteúdo & Mídia",
-      "question": "Como criar e automatizar várias contas de Instagram/TikTok/YouTube sem shadowban?",
+      "category": "Mídia",
+      "question": "Como criar várias contas de redes sociais e automatizar posts sem shadowban?",
+      "tldr": "Use e-mail privado do iCloud ou domínio próprio (evite Gmail novo), poste via Zernio ou Buffer e use proxy + celular virtual fora do BR.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Guilherme Bueno", "Isabella Vergilio", "Ramiro Resende"],
-      "answer": "Evite criar contas com e-mails recém-criados genéricos (alto risco de shadowban). Gabriel recomenda usar e-mails privados do iCloud ('Ocultar meu e-mail', copiando o endereço manualmente em vez de usar 'Sign in with Apple') ou domínio próprio. Para agendamento/automação de postagens: Zernio, Buffer, PostBridge ou Postiz (self-hosted). Para números/SMS de verificação: Fluke Empresas (startup brasileira YC na rede Vivo), Twilio, Avoip ou SMS Bear. Para rodar perfis internacionais, VPN costuma falhar — quem opera usa proxy + celular virtual."
+      "answer": "Contas criadas com e-mails genéricos recém-abertos costumam cair em shadowban. Gabriel usa endereços do recurso Ocultar Meu E-mail do iCloud (copiando o e-mail manualmente, sem usar 'Entrar com Apple') ou domínio próprio. Para agendamento: Zernio, Buffer, PostBridge ou Postiz (self-hosted). Para linhas e SMS: Fluke Empresas (rede Vivo), Twilio, Avoip ou SMS Bear. Para operar em outros países, VPN quase sempre falha; a turma usa proxy com celular virtual."
     },
     {
       "id": "faq-voice-dictation",
       "category": "Produtividade",
-      "question": "Qual app usar para falar com o OpenBot por voz em vez de digitar?",
+      "question": "Qual app usar para falar com os agentes sem digitar?",
+      "tldr": "Hex e Handy são grátis; Wispr Flow continua o mais estável em português; FluidVoice é open source.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Guilherme Louro", "Renan", "Rodrigo Campos", "Anderson Lima"],
-      "answer": "As quatro melhores opções citadas pela turma são: Wispr Flow (o mais consistente em português), Hex (gratuito, super rápido e com app mobile — mas alguns relataram bug misturando português e inglês), Handy (gratuito e simples) e FluidVoice (open-source no GitHub, ótimo no PC e celular)."
+      "answer": "O ditado nativo do OpenBot ainda erra bastante. O Gabriel migrou do Wispr Flow para o Hex por ser rápido, gratuito e funcionar no celular, mas vários membros tiveram um bug onde o Hex misturava português e inglês na mesma frase e voltaram ao Wispr Flow. Handy e FluidVoice (open source no GitHub) fecham a lista de recomendações gratuitas."
     },
     {
       "id": "faq-hardware",
-      "category": "Infra & VPS",
+      "category": "Infraestrutura",
       "question": "MacBook Air M5 (16 GB) ou PC Windows i7 (16 GB)? Quanta RAM preciso?",
+      "tldr": "Empatando em 16 GB, vá de Mac. Se puder, deixe um PC velho com 32 GB+ de servidor via Tailscale.",
       "answeredBy": ["Cezar Praxedes", "Gabriel", "Daniel Figueiró", "Lucas Teles", "Ste"],
-      "answer": "Empatando em 16 GB de RAM, o consenso é ir de Mac sem pensar duas vezes: a memória unificada da Apple rende mais, o Air M5 roda liso, permite compilar apps iOS e segura muito melhor o valor de revenda. Porém, o gargalo real de rodar vários chats do Claude Code, Docker e navegadores é RAM (quem tem 32 GB já sente aperto). Uma estratégia popular é deixar um PC Windows/Linux ou Mac Mini parado em casa como servidor 24/7 ligado via Tailscale (grátis) e usar o notebook/iPad apenas como tela."
+      "answer": "Com a mesma quantidade de RAM (16 GB), o Mac vence pela memória unificada, silêncio, possibilidade de compilar apps iOS e valor de revenda. Mas o gargalo real ao abrir vários chats do Claude Code, Docker e navegadores é memória RAM (quem tem 32 GB já sente aperto). Uma saída barata que vários membros usam é deixar um PC Windows ou Mac Mini ligado 24/7 em casa como servidor e acessar tudo do notebook ou iPad pelo Tailscale gratuito."
     },
     {
       "id": "faq-meetings",
       "category": "Produtividade",
-      "question": "Como fazer os agentes lerem minhas reuniões (Meet, Outlook ou presenciais)?",
+      "question": "Como fazer os agentes lerem minhas reuniões automaticamente?",
+      "tldr": "Granola grava sem entrar bot na sala e entrega transcrição via API; de graça, use transcrição do Meet/Outlook ou OBS + áudio.",
       "answeredBy": ["Gabriel", "Rafael Julião", "Luís Fernando"],
-      "answer": "A ferramenta mais elogiada foi o Granola (granola.ai): detecta chamadas no Meet/Discord/áudio automaticamente sem colocar um 'bot intruso' na sala, funciona até no celular em reuniões presenciais e libera transcrição completa via API no plano pago para o Claude atualizar tarefas e CRM. Alternativas gratuitas: puxar a transcrição nativa do Google Meet (salva no Drive) / Outlook, ou gravar com OBS + uma skill local que extrai só o áudio e transcreve sem gastar tokens com vídeo."
+      "answer": "O Granola (granola.ai) foi o favorito: detecta Meet, Discord e áudio local sem colocar um participante 'bot' na chamada, grava até eventos presenciais pelo celular e libera a transcrição inteira via API no plano pago para o Claude atualizar tarefas e CRM. Sem gastar, dá para puxar a transcrição nativa do Google Meet (que cai no Drive) ou gravar com OBS e usar uma skill que extrai só o áudio antes de transcrever."
     },
     {
       "id": "faq-quick-tips",
       "category": "OpenBot & Claude",
-      "question": "Dicas rápidas de uso: Auto-compact, ordem dos chats no OpenBot e migração para VPS",
+      "question": "Dicas rápidas: Auto-compact, ordem dos chats e migrar agentes para VPS",
+      "tldr": "Auto-compact é normal; mude ordenação do OpenBot para Manual; use a transferência nativa para levar agentes à VPS.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Guilherme Santos", "Pedro Afonso", "Rafael Silva"],
-      "answer": "• Auto-compact no Claude: significa que a janela de contexto encheu e o modelo resumiu a conversa automaticamente — pode continuar no mesmo projeto normalmente.\n• Chats pulando de lugar no OpenBot: troque a ordenação de 'Não lidos' para 'Manual'.\n• Migrar agentes do PC para a VPS: use a função nativa de transferência/exportação dentro do próprio OpenBot e importe no novo servidor (os agentes vão, o histórico/contexto antigo não)."
+      "answer": "1) Auto-compact no Claude: a conversa chegou no limite de contexto e foi resumida automaticamente. Pode seguir no mesmo projeto sem abrir outro. 2) Chats pulando no OpenBot: troque a ordenação de 'Não lidos' para 'Manual'. 3) Migrar do PC para a VPS: use a opção de transferência/exportação dentro do próprio OpenBot e importe no novo servidor (os agentes vão completos; o histórico antigo de conversas fica para trás)."
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "maestro",
+      "badge": "Arquitetura",
+      "title": "Método Maestro + isolamento por cliente",
+      "tldr": "Poucos agentes fixos, um Auditor em outro modelo, suporte isolado e erro virando script no mesmo dia.",
+      "credits": "Kazan e CarolT",
+      "intro": "Modelo usado em produção em rede de lojas e agência para escalar sem duplicar dezenas de bots nem misturar dados de clientes.",
+      "rules": [
+        {
+          "label": "Só crie agente fixo se precisar de conta ou memória própria",
+          "text": "Tarefa pontual vai para subagente temporário. Cálculo repetitivo vira script. Passo a passo repetitivo vira skill. Tarefa com horário vira rotina."
+        },
+        {
+          "label": "Quatro papéis que seguram a operação",
+          "text": "Maestro (recebe, delega e cobra), Especialistas (1 por processo ou conta), Auditor (rodando em OUTRO modelo para revisar números sem herdar o viés) e Sentinela (segurança somente leitura)."
+        },
+        {
+          "label": "Compartilhe produção, isole suporte",
+          "text": "Em agência, times de conteúdo e código podem atender vários clientes usando um canal e uma Wiki (ou pasta Shared) por projeto. No suporte ao cliente final, mantenha 1 agente exclusivo por negócio."
+        },
+        {
+          "label": "Erro corrigido vira checagem em código",
+          "text": "No mesmo dia em que um bot errar (ex.: chamar 19% de 'metade' ou esquecer fonte e período), transforme a correção em regra no script checar_entrega.py em vez de só acrescentar texto no prompt."
+        }
+      ]
+    },
+    {
+      "id": "tokens",
+      "badge": "Custos",
+      "title": "Checklist para a cota de 5h não acabar cedo",
+      "tldr": "Pirâmide de modelos por dificuldade, contas de backup no OpenBot, nada de PDF cru e janela em 200k.",
+      "credits": "Gabriel Buzzi Venturi, Guilherme Bueno, Hugo, Guilherme Santos e Lucas Teles",
+      "intro": "Ajustes simples que evitaram o bloqueio de 5 horas em operações diárias de conteúdo e código.",
+      "rules": [
+        {
+          "label": "Separe modelos pelo peso da tarefa",
+          "text": "Opus (Medium ou High) para agentes diretores, programação e edição de vídeo. Sonnet para roteiros e pesquisa. Haiku, Gemini Pro ou DeepSeek/GLM para suporte e triagem."
+        },
+        {
+          "label": "Cadastre modelos de backup no OpenBot",
+          "text": "Quando uma assinatura bater o limite, o OpenBot troca automaticamente para o provedor secundário sem parar a fila."
+        },
+        {
+          "label": "Nunca jogue PDF bruto no chat",
+          "text": "Converta livros e documentos grandes para Markdown ou use uma skill em Python para ler apenas os trechos necessários."
+        },
+        {
+          "label": "Controle janelas e horários",
+          "text": "Teste limitar o contexto em 200k quando notar respostas degradando em 400k, e pause rotinas pesadas durante a madrugada."
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "badge": "Infra R$ 0",
+      "title": "VPS Oracle Always Free sem ficar sem vaga",
+      "tldr": "Ative o Pay-As-You-Go com pré-autorização estornada no cartão, trave o alerta em US$ 1 e pegue 12 a 24 GB de RAM grátis.",
+      "credits": "Rodrigo Ribeiro, Rafael Silva e Matheus Santos",
+      "intro": "Caminho que funcionou para vários membros rodarem o OpenBot 24/7 com ping no Brasil sem mensalidade.",
+      "rules": [
+        {
+          "label": "Saia do plano Free puro",
+          "text": "A fila da conta gratuita quase nunca libera máquina em São Paulo e a Oracle pode desligar instâncias paradas."
+        },
+        {
+          "label": "Ative o Pay-As-You-Go",
+          "text": "Cadastre um cartão com limite de ~US$ 100 (R$ 500 a R$ 600). A Oracle faz uma pré-autorização de validação e estorna o valor inteiro em seguida (minutos ou algumas horas)."
+        },
+        {
+          "label": "Trave o orçamento em US$ 1",
+          "text": "Configure alerta de gasto mínimo e fique dentro da cota Always Free (até 2 a 4 vCPU ARM, 12 a 24 GB RAM e 200 GB de disco). Se não precisar de ping brasileiro, servidores nos EUA costumam ter mais vaga para 24 GB."
+        },
+        {
+          "label": "Peça ajuda para a IA na instalação",
+          "text": "Membros usaram Claude Code ou a extensão Claude in Chrome para criar a máquina, instalar Docker e subir o OpenBot sem apanhar no Linux."
+        }
+      ]
     }
   ],
   "projects": [
     {
       "person": "Gabriel Buzzi Venturi",
-      "role": "Criador da Comunidade",
+      "role": "Criador do grupo",
       "category": "Produtos & SaaS",
-      "project": "Enxovaly, Curso de Animação com IA & Emissor NFS-e Nacional",
-      "description": "Criou o Exército de Bots, opera apps com visão computacional (Gemini Flash Lite 3 no Enxovaly), ensina motion/animação com IA e liberou open-source um emissor de NFS-e Nacional para não pagar mensalidades caras.",
-      "stack": ["OpenBot", "T3 Code", "Gemini Flash Lite 3", "Remotion", "Cloudflare", "Zernio"],
+      "project": "Enxovaly, Animação com IA e Emissor NFS-e Nacional",
+      "tldr": "Apps com Gemini Flash Lite 3 e um emissor open source de NFS-e para fugir de mensalidades.",
+      "description": "Usa OpenBot para operação e T3 Code para desenvolvimento. No Enxovaly, lê fotos de roupas com Gemini Flash Lite 3. Também liberou no GitHub um emissor open source de NFS-e Nacional usando certificado digital próprio.",
+      "stack": ["OpenBot", "T3 Code", "Gemini Flash Lite 3", "Remotion"],
       "link": "https://github.com/gabrielbuzziv/emissor-nfse-nacional"
     },
     {
       "person": "Henrique",
-      "role": "Indie Maker Mobile",
+      "role": "Indie Maker",
       "category": "Produtos & SaaS",
-      "project": "App de leitura que bloqueia redes sociais até bater meta diária",
-      "description": "Lançou primeiro na App Store e já conquistou os primeiros assinantes com R$ 0 em tráfego pago; está liberando Android e escalando com 5 carrosséis/dia + vídeos editados no Claude Opus 5.5 + creators.",
-      "stack": ["iOS / Android", "Claude Opus 5.5 Max", "Reels & TikTok"],
+      "project": "App de leitura que bloqueia redes sociais até bater meta",
+      "tldr": "Primeiros assinantes orgânicos na App Store com R$ 0 em anúncios; liberando Android.",
+      "description": "Subiu primeiro na App Store e já converteu assinantes só no orgânico. Combina 5 carrosséis agendados por dia com vídeos curtos gravados por ele e editados pelo Claude Opus 5.5 Max.",
+      "stack": ["iOS / Android", "Opus 5.5 Max", "Reels / TikTok"],
       "link": null
     },
     {
       "person": "Hian Lucas",
-      "role": "Empresa de Lançamentos (7 anos)",
+      "role": "Lançamentos (7 anos)",
       "category": "Produtos & SaaS",
-      "project": "Operação 100% clonada em bots + SaaS erguido em 24h",
-      "description": "Replicou a estrutura inteira da empresa de lançamentos em agentes no Agentes.chat/Claude, fez em 24h o que antes levava 4 meses e treinou um suporte interno simulando +300 conversas reais.",
-      "stack": ["Agentes.chat", "Claude", "MCP", "ChatGPT CLI", "go-satori"],
+      "project": "Operação clonada em bots e SaaS montado em 24h",
+      "tldr": "Fez em 24h o que antes levava 4 meses e treinou suporte simulando 300+ conversas.",
+      "description": "Replicou os cargos da empresa de lançamentos em agentes para lançar um SaaS do zero. No atendimento interno, baixou o histórico real de clientes e simulou mais de 300 conversas corrigindo uma a uma com o Claude.",
+      "stack": ["Agentes.chat", "Claude", "MCP", "ChatGPT CLI"],
       "link": null
     },
     {
       "person": "CarolT",
-      "role": "Fundadora de Agência",
-      "category": "Agências & Serviços",
-      "project": "Arquitetura multi-cliente com Wiki + Sistema Anti-Ban WhatsApp",
-      "description": "Escala agência sem duplicar bots usando coordenador central, times interno/externo, canais com Wiki auto-atualizável por cliente e suporte 100% isolado — além de sistema anti-ban na Evolution API há 1 mês sem quedas.",
+      "role": "Agência",
+      "category": "Agências",
+      "project": "Squads com Wiki por cliente e sistema anti-ban WhatsApp",
+      "tldr": "Escala clientes sem duplicar bots e mantém Evolution API há 1 mês sem bloqueio.",
+      "description": "Usa coordenador único com times interno e externo no Agentes.chat, canais com Wiki atualizada pelos próprios bots para cada cliente e suporte totalmente isolado. No WhatsApp, cadência aleatória + horário comercial + opt-out segurou 30 dias sem ban.",
       "stack": ["Agentes.chat", "Wiki", "Evolution API"],
       "link": null
     },
     {
       "person": "Kazan",
-      "role": "Operação de Rede de Lojas",
-      "category": "Automação & Operação",
-      "project": "Blueprint 'Prompt Modelo Maestro' para OpenBot",
-      "description": "Compartilhou um manual completo em Markdown usado em produção: Maestro + 1 agente por processo + Auditor em outro modelo + Sentinela de segurança + verificador automático checar_entrega.py.",
-      "stack": ["OpenBot", "Python", "Multi-modelo", "Skills"],
+      "role": "Rede de Lojas",
+      "category": "Operação",
+      "project": "Prompt Modelo Maestro para OpenBot",
+      "tldr": "Manual pronto em Markdown com Maestro, Auditor em outro modelo, Sentinela e checar_entrega.py.",
+      "description": "Compartilhou o prompt completo que usa na rede de lojas: entrevista inicial, regra estrita para não criar agentes à toa, Auditor rodando em outro provedor de IA e verificador Python para pegar erros recorrentes.",
+      "stack": ["OpenBot", "Python", "Multi-modelo"],
       "link": null
     },
     {
       "person": "Wes",
-      "role": "Operação TikTok Shop Europa",
-      "category": "Conteúdo & Social",
-      "project": "Squad autônomo de afiliados (Gerente → Caçador → Produtor)",
-      "description": "Roda no OpenBot em VPS gratuita da Oracle: um agente caça produtos quentes, o gerente aprova e o roteirista/produtor cria vídeos com Opus 5.5 Max + Google Flow já gerando receita orgânica.",
-      "stack": ["OpenBot", "Oracle Always Free", "Opus 5.5", "Google Flow"],
+      "role": "TikTok Shop Europa",
+      "category": "Conteúdo",
+      "project": "Squad autônomo de vídeos de afiliados na VPS Oracle",
+      "tldr": "Gerente, Caçador, Roteirista e Produtor gerando vendas orgânicas com Opus 5.5 + Google Flow.",
+      "description": "Opera tudo pelo celular usando OpenBot na VPS gratuita da Oracle. O caçador acha produtos quentes, o gerente repassa para roteiro e produção no Google Flow, e ele só aprova antes de publicar.",
+      "stack": ["OpenBot", "Oracle Free", "Opus 5.5", "Google Flow"],
       "link": null
     },
     {
       "person": "Loran",
       "role": "Treinador Online",
-      "category": "Automação & Operação",
-      "project": "Time de agentes de atendimento, tráfego e conteúdo",
-      "description": "Opera rotinas do Claude (Supabase, Meta Ads, Drive), WhatsApp API oficial via webhook na Vercel respondendo leads em ~40s e publicação de Reels via Buffer — migrando para agentes que conversam entre si no OpenBot.",
-      "stack": ["Claude Max", "WhatsApp API Oficial", "Vercel", "Supabase", "Buffer", "OpenBot"],
+      "category": "Operação",
+      "project": "Atendimento de leads em 40s + migração para OpenBot",
+      "tldr": "WhatsApp API oficial na Vercel + Supabase + Buffer evoluindo para bots que falam entre si.",
+      "description": "Já opera rotinas do Claude conectadas a Supabase, Meta Ads e Drive, além de webhook oficial do WhatsApp respondendo leads em ~40 segundos. Está migrando a coordenação para o OpenBot.",
+      "stack": ["Claude Max", "WhatsApp Oficial", "Vercel", "Supabase"],
       "link": null
     },
     {
       "person": "Antonio Fulgencio",
-      "role": "Desenvolvedor",
+      "role": "Dev",
       "category": "Infra & Open Source",
-      "project": "Social Tunnel (open-source)",
-      "description": "Criou e compartilhou uma ferramenta de túnel focada em contornar problemas de restrição de IP da Meta para automações.",
+      "project": "Social Tunnel (open source)",
+      "tldr": "App de túnel criado para contornar bloqueios de IP da Meta.",
+      "description": "Desenvolveu e liberou o código aberto no GitHub para resolver travas de IP em integrações ligadas à Meta.",
       "stack": ["Open Source", "Networking", "Meta"],
       "link": "https://github.com/antoniofulg/social-tunnel"
     },
     {
       "person": "Guilherme Bueno",
-      "role": "Builder & Especialista em IA",
+      "role": "Builder IA",
       "category": "Produtos & SaaS",
-      "project": "Automação de vídeos animados, PDFs massivos e agente de voz",
-      "description": "Experiência com tradução técnica e análise de processos jurídicos (+10.000 páginas), pipeline de vídeos animados com ElevenLabs, testes de agente de ligações na Fluke e arquitetura de pagamentos (Stripe/Asaas/RevenueCat).",
-      "stack": ["OpenBot", "Claude Max", "Gemini Neon", "ElevenLabs", "Fluke", "Asaas / Stripe"],
+      "project": "Vídeos animados com IA, PDFs de 10k+ páginas e agente de voz",
+      "tldr": "Pipeline de vídeos com ElevenLabs, testes de ligações na Fluke e experiência em Stripe/Asaas.",
+      "description": "Já trabalhou com tradução de manuais técnicos e processos jurídicos gigantes, produz 2 vídeos animados por dia (planejando escalar para 30) e testa o agente de ligações telefônicas da Fluke Empresas.",
+      "stack": ["OpenBot", "Claude Max", "ElevenLabs", "Fluke"],
       "link": null
     },
     {
       "person": "Gabriel",
-      "role": "Produtora Audiovisual & Agro",
-      "category": "Automação & Operação",
-      "project": "Cluster local com Tailscale, pipeline Granola e squads matriciais",
-      "description": "Conecta 3 máquinas (Mac Studio 64 GB) 24/7 via Tailscale, ingere transcrições de reuniões e eventos pelo Granola via API, destila modelos locais de ML e monta sistemas para o agronegócio.",
-      "stack": ["Tailscale", "Claude Code", "Granola API", "DeepSeek", "Mac Studio"],
+      "role": "Produtora & Agro",
+      "category": "Operação",
+      "project": "Cluster local com Tailscale, Granola via API e squads matriciais",
+      "tldr": "3 máquinas ligadas 24/7 via Tailscale, reuniões no Granola e sistemas para o agronegócio.",
+      "description": "Roda 2 Mac Studios 64 GB e um PC conectados no Tailscale gratuito, ingere transcrições de reuniões e palestras via API do Granola, destilou modelo local de classificação e monta software para o agro com um CTO sócio.",
+      "stack": ["Tailscale", "Claude Code", "Granola API", "DeepSeek"],
       "link": null
     },
     {
       "person": "Rodrigo Ribeiro",
-      "role": "Agência & Infra",
-      "category": "Agências & Serviços",
-      "project": "Workspace híbrido humano+bots, vídeos em Opus Max e Guia Oracle Free",
-      "description": "Opera equipe dev e comercial junto com bots no Agentes.chat em VPS, usa créditos de API da assinatura em sistemas de clientes/alunos e compartilhou o tutorial definitivo da VPS Oracle Always Free.",
-      "stack": ["Agentes.chat", "Oracle Cloud", "Claude Opus 5.5 Max", "Haiku API"],
+      "role": "Agência",
+      "category": "Agências",
+      "project": "Time humano + bots no Agentes.chat e guia Oracle Always Free",
+      "tldr": "Equipe dev/comercial junto com bots na VPS e vídeos gerados crus no Opus Max.",
+      "description": "Hospeda o Agentes.chat em VPS para toda a equipe conversar junto com os bots, reaproveita os créditos de API do plano Claude em sistemas de clientes e alunos com Haiku e documentou o passo a passo da VPS grátis da Oracle.",
+      "stack": ["Agentes.chat", "Oracle Cloud", "Opus 5.5 Max", "Haiku API"],
       "link": null
     },
     {
       "person": "Rafael Libardi",
-      "role": "Criador de Conteúdo Técnico",
-      "category": "Conteúdo & Social",
+      "role": "Conteúdo Técnico",
+      "category": "Conteúdo",
       "project": "Série de Visão Computacional em 3D com Blender + IA",
-      "description": "Fugindo das animações genéricas de 'bonequinho', produz vídeos educacionais de Visão Computacional combinando IA com renderização 3D no Blender.",
-      "stack": ["Blender 3D", "Visão Computacional", "IA Generativa"],
+      "tldr": "Animações 3D no Blender para fugir do visual genérico de bonequinho.",
+      "description": "Está criando uma série educacional sobre Visão Computacional misturando IA com renderização 3D no Blender para elevar o padrão visual dos vídeos.",
+      "stack": ["Blender 3D", "Visão Computacional", "IA"],
       "link": null
     },
     {
       "person": "Washington (GuaraCloud)",
-      "role": "Infraestrutura Cloud BR",
+      "role": "Cloud BR",
       "category": "Infra & Open Source",
-      "project": "GuaraCloud & Sandboxes sob demanda (guara.run / boat.dev)",
-      "description": "Compartilhou alternativas brasileiras em PaaS e sandboxes cobrados por segundo usado, integrados inclusive como remote nodes no Orca ADE.",
-      "stack": ["GuaraCloud", "guara.run", "boat.dev", "Orca ADE"],
+      "project": "GuaraCloud e sandboxes por segundo (guara.run / boat.dev)",
+      "tldr": "PaaS nacional e VMs sob demanda cobradas por segundo, usadas como remote nodes no Orca.",
+      "description": "Apresentou alternativas em reais para escapar do dólar com IOF e sandboxes sob demanda via API/CLI para rodar agentes isolados.",
+      "stack": ["GuaraCloud", "guara.run", "boat.dev", "Orca"],
       "link": null
     },
     {
       "person": "Dudu Broering",
-      "role": "Segurança de Servidores",
+      "role": "Segurança",
       "category": "Infra & Open Source",
-      "project": "Trait Guard — Monitoramento de vulnerabilidades em VPS",
-      "description": "Construiu ferramenta para monitorar vulnerabilidades em servidores de agentes e liberou cupom recorrente de 20% OFF + 7 dias grátis exclusivo para a comunidade (EXERCITODEBOTS20).",
-      "stack": ["Segurança", "Monitoramento VPS", "DevSecOps"],
+      "project": "Trait Guard (monitoramento de VPS)",
+      "tldr": "Monitor de vulnerabilidades em servidores com cupom recorrente de 20% OFF para o grupo.",
+      "description": "Criou o Trait Guard para vigiar falhas em VPS que rodam bots e liberou o cupom EXERCITODEBOTS20 (20% recorrente + 7 dias grátis).",
+      "stack": ["Segurança", "VPS", "DevSecOps"],
       "link": "https://trait.run/exercito20"
     },
     {
       "person": "Yuri Reis",
-      "role": "Expansão Digital & Motion",
-      "category": "Automação & Operação",
-      "project": "Expansão de app (Sicoob) + Animações com Gemini Neon",
-      "description": "Atua na expansão do app em filial do Sicoob, cria motion/animações elogiadas no Gemini Neon e trouxe boas práticas de guardrails, Método Karpathy e RAG para evitar amnésia de bots.",
-      "stack": ["Gemini Neon", "RAG", "Método Karpathy", "Motion IA"],
+      "role": "Produto & Motion",
+      "category": "Operação",
+      "project": "Expansão de app (Sicoob) + animações com Gemini Neon",
+      "tldr": "Atua na expansão do app do Sicoob e produz motion com Gemini Neon (orquestrador Medium, editor High).",
+      "description": "Além do projeto no Sicoob e dos vídeos no Gemini Neon, trouxe para o grupo práticas de guardrails, Segundo Cérebro (Método Karpathy) e RAG para agentes pararem de esquecer regras.",
+      "stack": ["Gemini Neon", "RAG", "Método Karpathy"],
       "link": null
     },
     {
       "person": "Vinicius Carvalho",
-      "role": "Desenvolvedor & Contribuidor",
+      "role": "Engenheiro",
       "category": "Infra & Open Source",
-      "project": "Compozy + Automação de PRs com OpenCodeReview",
-      "description": "Contribuidor do Compozy (orquestração em alto volume), automatiza disparos de redes sociais, implementação de features e revisão de Pull Requests via OpenBot.",
+      "project": "Compozy e revisão de PRs com OpenCodeReview",
+      "tldr": "Contribuidor do Compozy; automatiza redes sociais, features e code review no OpenBot.",
+      "description": "Usa o OpenBot para rotinas de postagem, implementação e revisão automática de Pull Requests, e contribui no Compozy para fluxos com alto volume de código.",
       "stack": ["Compozy", "OpenBot", "OpenCodeReview"],
       "link": "https://compozy.com/"
     },
     {
       "person": "Lucas Teles",
-      "role": "Engenheiro de Automação",
+      "role": "Automação",
       "category": "Infra & Open Source",
       "project": "Roteador próprio de modelos gratuitos padrão OpenAI",
-      "description": "Montou uma API compatível com OpenAI que roteia modelos free (Gemini Flash, Qwen, DeepSeek etc.) com fallback pago → free → local para uso praticamente infinito.",
-      "stack": ["Router OpenAI", "OpenBot", "Hermes", "Claude Duet", "GLM"],
+      "tldr": "API compatível com OpenAI que cai de modelos pagos para free e locais automaticamente.",
+      "description": "Montou um roteador próprio combinando modelos gratuitos (Gemini Flash, Qwen, DeepSeek e outros) em fallback para esticar o orçamento de tokens.",
+      "stack": ["Router OpenAI", "OpenBot", "Hermes", "GLM"],
       "link": null
     },
     {
-      "person": "Dr. Germano Alves & Amanda (Advogada INSS)",
+      "person": "Dr. Germano Alves e Amanda (Advogada INSS)",
       "role": "Saúde & Direito",
-      "category": "Agências & Serviços",
-      "project": "Automação de Clínica Médica e Escritório Jurídico",
-      "description": "Mostram a adoção fora da bolha dev: aplicando OpenBot, WhatsApp API Oficial e estratégias de comunicação em clínica médica e advocacia previdenciária.",
-      "stack": ["OpenBot", "WhatsApp API Oficial"],
+      "category": "Agências",
+      "project": "Automação em clínica médica e escritório previdenciário",
+      "tldr": "Uso real do OpenBot e WhatsApp oficial fora da bolha de tecnologia.",
+      "description": "Mostram como profissionais liberais estão aplicando agentes no atendimento, na organização interna e em campanhas de clínica médica e advocacia.",
+      "stack": ["OpenBot", "WhatsApp Oficial"],
       "link": null
     }
   ],
   "gabrielStack": {
     "apps": [
       { "name": "OpenBot", "use": "Agentes autônomos e operação multi-agente" },
-      { "name": "T3 Code", "use": "Ferramenta padrão para desenvolvimento e building" },
-      { "name": "Wispr Flow / Hex", "use": "Voz-para-texto (em migração para o Hex)" },
-      { "name": "Raycast", "use": "Launcher/produtividade no Mac (must-have)" },
+      { "name": "T3 Code", "use": "Desenvolvimento e building no dia a dia" },
+      { "name": "Wispr Flow / Hex", "use": "Voz para texto (migrando para o Hex)" },
+      { "name": "Raycast", "use": "Atalhos e launcher no Mac" },
       { "name": "Ghostty", "use": "Terminal rápido e leve" },
-      { "name": "OrbStack", "use": "Gerenciamento de containers consumindo menos RAM" },
+      { "name": "OrbStack", "use": "Containers gastando menos RAM que Docker Desktop" },
       { "name": "Beekeeper Studio", "use": "Interface gráfica para bancos de dados" },
-      { "name": "Screen Studio", "use": "Gravação de tela com acabamento profissional" },
-      { "name": "Yaak", "use": "Testar APIs e requisições HTTP" },
-      { "name": "Executor", "use": "Centralização dos servidores MCP" },
-      { "name": "Notion Calendar", "use": "Agenda e calendário" },
-      { "name": "Stats", "use": "Monitoramento de memória RAM e CPU no Mac" },
-      { "name": "CodexBar", "use": "Controle de uso das assinaturas de IA" },
-      { "name": "Remotion + Remocn", "use": "Edição de vídeo programática com IA e componentes" },
-      { "name": "Edits + Edits MCP", "use": "Edição automatizada de Reels com IA" },
+      { "name": "Screen Studio", "use": "Gravação de tela com zoom e acabamento" },
+      { "name": "Yaak", "use": "Testes de APIs e requisições HTTP" },
+      { "name": "Executor", "use": "Centralizar servidores MCP" },
+      { "name": "Notion Calendar", "use": "Agenda e compromissos" },
+      { "name": "Stats", "use": "Monitor de RAM e CPU na barra do Mac" },
+      { "name": "CodexBar", "use": "Acompanhar consumo das assinaturas de IA" },
+      { "name": "Remotion + Remocn", "use": "Edição de vídeo em código com componentes prontos" },
+      { "name": "Edits + Edits MCP", "use": "Edição automatizada de Reels" },
       { "name": "1Password", "use": "Gerenciador de senhas" }
     ],
     "services": [
-      { "name": "Cloudflare (Workers, R2, Domains)", "use": "Hospedagem geral, storage e domínios" },
+      { "name": "Cloudflare (Workers, R2, Domains)", "use": "Hospedagem geral, arquivos e domínios" },
       { "name": "Upstash", "use": "Redis serverless e filas" },
-      { "name": "PlanetScale", "use": "Banco de dados escalável" },
-      { "name": "Dokploy", "use": "Gerenciamento simplificado de VPS" },
-      { "name": "Woovi", "use": "Pagamentos por Pix" },
-      { "name": "Stripe", "use": "Pagamentos por cartão e internacional" },
-      { "name": "RevenueCat", "use": "Assinaturas e pagamentos in-app (iOS/Android)" },
-      { "name": "Zernio", "use": "Integração e automação com Instagram e TikTok" },
+      { "name": "PlanetScale", "use": "Banco de dados gerenciado" },
+      { "name": "Dokploy", "use": "Painel para gerenciar VPS" },
+      { "name": "Woovi", "use": "Cobrança por Pix" },
+      { "name": "Stripe", "use": "Cartão e vendas internacionais" },
+      { "name": "RevenueCat", "use": "Assinaturas in-app (iOS e Android)" },
+      { "name": "Zernio", "use": "Automação de posts no Instagram e TikTok" },
       { "name": "PostHog", "use": "Métricas e analytics de produto" },
       { "name": "Infisical", "use": "Cofre de variáveis de ambiente (.env)" },
-      { "name": "MillionSend", "use": "Envio de e-mails em alto volume (Resend para baixo volume)" },
-      { "name": "Metabase", "use": "Dashboards dinâmicos de BI" },
-      { "name": "Sentry", "use": "Observabilidade, trace e monitoramento de erros" }
+      { "name": "MillionSend", "use": "Disparo de e-mails em alto volume" },
+      { "name": "Metabase", "use": "Dashboards de BI" },
+      { "name": "Sentry", "use": "Rastreamento de erros e observabilidade" }
     ]
   },
   "communityResources": [
-    { "name": "WhatsApp MCP (BrOrlandi)", "category": "WhatsApp & MCP", "url": "https://whatsapp-mcp.brorlandi.xyz/", "note": "Conector MCP de WhatsApp usado pelo Gabriel e outros membros." },
-    { "name": "wacli (OpenClaw)", "category": "WhatsApp & MCP", "url": "https://wacli.sh/", "note": "CLI que sincroniza conversas para busca local/offline com menor risco." },
-    { "name": "WAHA (WhatsApp HTTP API)", "category": "WhatsApp & MCP", "url": "https://github.com/devlikeapro/waha", "note": "Alternativa self-hosted popular para conectar agentes ao WhatsApp." },
-    { "name": "Social Tunnel", "category": "WhatsApp & MCP", "url": "https://github.com/antoniofulg/social-tunnel", "note": "Projeto open-source de membro do grupo para restrições de IP da Meta." },
-    { "name": "Local-MCP", "category": "WhatsApp & MCP", "url": "https://www.local-mcp.com/en", "note": "Unifica diversas integrações MCP locais em um único app." },
-    { "name": "RankAgents", "category": "Orquestração & IA", "url": "https://rankagents.app/explore?view=grid", "note": "Ranking visual comparando plataformas de agentes de IA." },
-    { "name": "Compozy", "category": "Orquestração & IA", "url": "https://compozy.com/", "note": "Orquestração voltada a alto volume de implementações autônomas." },
-    { "name": "MausBot", "category": "Orquestração & IA", "url": "https://mausbot.com/", "note": "Alternativa técnica de agentes autônomos." },
-    { "name": "getdesign.md", "category": "Design & Vídeo", "url": "https://getdesign.md/", "note": "Arquivos design.md prontos para evitar UI genérica 'com cara de IA'." },
-    { "name": "go-satori", "category": "Design & Vídeo", "url": "https://github.com/ChetasLua/go-satori", "note": "Dica do Hian Lucas para geração visual programática de cards/imagens." },
-    { "name": "OpenArt Suite", "category": "Design & Vídeo", "url": "https://openart.ai/suite/home", "note": "Plataforma de geração de imagens citada para criativos." },
-    { "name": "Wispr Flow", "category": "Voz & Reuniões", "url": "https://wisprflow.ai/", "note": "Referência em ditado por voz em português." },
-    { "name": "Hex (Anomaly)", "category": "Voz & Reuniões", "url": "https://anoma.ly/hex/", "note": "Ditado por voz gratuito, rápido e com app mobile." },
-    { "name": "FluidVoice", "category": "Voz & Reuniões", "url": "https://github.com/altic-dev/FluidVoice", "note": "Alternativa open-source ao Wispr Flow para PC e celular." },
-    { "name": "Granola AI", "category": "Voz & Reuniões", "url": "https://www.granola.ai/", "note": "Grava e transcreve reuniões sem bot na call + API para agentes." },
-    { "name": "Oracle Cloud Always Free", "category": "Infra & Telefonia", "url": "https://www.oracle.com/br/cloud/free/", "note": "VPS gratuita (12–24 GB RAM) — veja o playbook Pay-As-You-Go." },
-    { "name": "Tailscale Funnel Docs", "category": "Infra & Telefonia", "url": "https://tailscale.com/docs/features/tailscale-funnel", "note": "Exponha webhooks locais em HTTPS sem ngrok nem abrir portas no roteador." },
-    { "name": "Fluke Empresas", "category": "Infra & Telefonia", "url": "https://flu.ke/empresas", "note": "Startup brasileira (YC) na rede Vivo para linhas virtuais e agente de ligações." },
-    { "name": "Avoip", "category": "Infra & Telefonia", "url": "https://avoip.com.br", "note": "Opção nacional de números virtuais." },
-    { "name": "Emissor NFS-e Nacional", "category": "Open Source do Grupo", "url": "https://github.com/gabrielbuzziv/emissor-nfse-nacional", "note": "Projeto open-source do Gabriel Buzzi Venturi para emitir notas fiscais." },
-    { "name": "Trait Guard (Cupom EXERCITODEBOTS20)", "category": "Segurança", "url": "https://trait.run/exercito20", "note": "Monitoramento de vulnerabilidades em VPS com 20% OFF recorrente + 7 dias grátis." }
+    { "name": "WhatsApp MCP (BrOrlandi)", "category": "WhatsApp & MCP", "url": "https://whatsapp-mcp.brorlandi.xyz/", "note": "Conector MCP usado pelo Gabriel e outros membros." },
+    { "name": "wacli (OpenClaw)", "category": "WhatsApp & MCP", "url": "https://wacli.sh/", "note": "Sincroniza conversas para busca offline com menos risco." },
+    { "name": "WAHA", "category": "WhatsApp & MCP", "url": "https://github.com/devlikeapro/waha", "note": "API HTTP self-hosted para conectar bots ao WhatsApp." },
+    { "name": "Social Tunnel", "category": "WhatsApp & MCP", "url": "https://github.com/antoniofulg/social-tunnel", "note": "Túnel open source feito por membro para bloqueios de IP da Meta." },
+    { "name": "Local-MCP", "category": "WhatsApp & MCP", "url": "https://www.local-mcp.com/en", "note": "Reúne vários servidores MCP locais em um só app." },
+    { "name": "RankAgents", "category": "Agentes", "url": "https://rankagents.app/explore?view=grid", "note": "Ranking comparando plataformas de agentes." },
+    { "name": "Compozy", "category": "Agentes", "url": "https://compozy.com/", "note": "Orquestração para volume alto de implementações." },
+    { "name": "MausBot", "category": "Agentes", "url": "https://mausbot.com/", "note": "Alternativa técnica de agentes autônomos." },
+    { "name": "getdesign.md", "category": "Design & Vídeo", "url": "https://getdesign.md/", "note": "Arquivos design.md prontos para evitar UI genérica." },
+    { "name": "go-satori", "category": "Design & Vídeo", "url": "https://github.com/ChetasLua/go-satori", "note": "Geração programática de imagens e cards (dica do Hian)." },
+    { "name": "OpenArt Suite", "category": "Design & Vídeo", "url": "https://openart.ai/suite/home", "note": "Ferramenta de geração de imagens citada para criativos." },
+    { "name": "Wispr Flow", "category": "Voz & Reuniões", "url": "https://wisprflow.ai/", "note": "Ditado por voz mais consistente em português." },
+    { "name": "Hex (Anomaly)", "category": "Voz & Reuniões", "url": "https://anoma.ly/hex/", "note": "Ditado grátis, rápido e com app mobile." },
+    { "name": "FluidVoice", "category": "Voz & Reuniões", "url": "https://github.com/altic-dev/FluidVoice", "note": "Alternativa open source ao Wispr Flow." },
+    { "name": "Granola AI", "category": "Voz & Reuniões", "url": "https://www.granola.ai/", "note": "Transcreve reuniões sem bot na call e libera API." },
+    { "name": "Oracle Cloud Always Free", "category": "Infra & Telefonia", "url": "https://www.oracle.com/br/cloud/free/", "note": "VPS grátis (12 a 24 GB RAM) via Pay-As-You-Go." },
+    { "name": "Tailscale Funnel", "category": "Infra & Telefonia", "url": "https://tailscale.com/docs/features/tailscale-funnel", "note": "URL HTTPS pública para webhooks locais sem ngrok." },
+    { "name": "Fluke Empresas", "category": "Infra & Telefonia", "url": "https://flu.ke/empresas", "note": "Linhas móveis na rede Vivo com agente de ligações." },
+    { "name": "Avoip", "category": "Infra & Telefonia", "url": "https://avoip.com.br", "note": "Números virtuais nacionais." },
+    { "name": "Emissor NFS-e Nacional", "category": "Open Source", "url": "https://github.com/gabrielbuzziv/emissor-nfse-nacional", "note": "Projeto open source do Gabriel para emitir notas fiscais." },
+    { "name": "Trait Guard (EXERCITODEBOTS20)", "category": "Segurança", "url": "https://trait.run/exercito20", "note": "Monitoramento de VPS com 20% OFF recorrente + 7 dias grátis." }
   ],
   "securityKit": [
-    { "name": "TruffleHog", "desc": "Descobre chaves e segredos vazados no histórico do Git (comece por aqui!).", "url": "https://github.com/trufflesecurity/trufflehog" },
-    { "name": "Trivy", "desc": "Scanner de vulnerabilidades em containers, dependências e código.", "url": "https://github.com/aquasecurity/trivy" },
-    { "name": "Semgrep", "desc": "Análise estática rápida para achar bugs de segurança no código.", "url": "https://github.com/semgrep/semgrep" },
-    { "name": "Nuclei", "desc": "Scanner automatizado de vulnerabilidades em servidores e APIs.", "url": "https://github.com/projectdiscovery/nuclei" },
-    { "name": "Claude Code Security Review", "desc": "Revisão de segurança oficial da Anthropic para código.", "url": "https://github.com/anthropics/claude-code-security-review" },
-    { "name": "Codex Security (OpenAI)", "desc": "Ferramenta de análise de segurança da OpenAI.", "url": "https://github.com/openai/codex-security" },
-    { "name": "Cloudflare Security Audit Skill", "desc": "Skill oficial da Cloudflare para auditorias de segurança.", "url": "https://github.com/cloudflare/security-audit-skill" },
-    { "name": "SkillSpector (NVIDIA)", "desc": "Inspeção de segurança focada em skills de agentes de IA.", "url": "https://github.com/NVIDIA/SkillSpector" },
-    { "name": "Strix", "desc": "Agente de IA ofensivo para testes de segurança.", "url": "https://github.com/usestrix/strix" },
-    { "name": "PyRIT (Microsoft)", "desc": "Framework de Red Teaming para testar vulnerabilidades em LLMs.", "url": "https://github.com/microsoft/PyRIT" },
-    { "name": "ClamAV (Cisco Talos)", "desc": "Antivírus open-source para servidores e arquivos baixados.", "url": "https://github.com/Cisco-Talos/clamav" },
+    { "name": "TruffleHog", "desc": "Acha chaves e tokens vazados no histórico do Git. Comece por ele.", "url": "https://github.com/trufflesecurity/trufflehog" },
+    { "name": "Trivy", "desc": "Varre vulnerabilidades em containers, pacotes e código.", "url": "https://github.com/aquasecurity/trivy" },
+    { "name": "Semgrep", "desc": "Análise estática rápida para bugs de segurança no código.", "url": "https://github.com/semgrep/semgrep" },
+    { "name": "Nuclei", "desc": "Scanner automatizado para servidores e APIs.", "url": "https://github.com/projectdiscovery/nuclei" },
+    { "name": "Claude Code Security Review", "desc": "Revisão de segurança da Anthropic para código.", "url": "https://github.com/anthropics/claude-code-security-review" },
+    { "name": "Codex Security", "desc": "Análise de segurança da OpenAI.", "url": "https://github.com/openai/codex-security" },
+    { "name": "Cloudflare Security Audit Skill", "desc": "Skill da Cloudflare para auditorias.", "url": "https://github.com/cloudflare/security-audit-skill" },
+    { "name": "SkillSpector (NVIDIA)", "desc": "Verifica riscos dentro de skills de agentes.", "url": "https://github.com/NVIDIA/SkillSpector" },
+    { "name": "Strix", "desc": "Agente ofensivo para testes de invasão.", "url": "https://github.com/usestrix/strix" },
+    { "name": "PyRIT (Microsoft)", "desc": "Framework de red teaming para modelos de linguagem.", "url": "https://github.com/microsoft/PyRIT" },
+    { "name": "ClamAV (Cisco Talos)", "desc": "Antivírus open source para servidores.", "url": "https://github.com/Cisco-Talos/clamav" },
     { "name": "Blind LLM Agents (BLA)", "desc": "Avaliação de riscos em agentes autônomos.", "url": "https://github.com/qybaihe/bla" }
-  ],
-  "playbooks": [
-    {
-      "id": "maestro",
-      "badge": "Arquitetura Multi-Agente",
-      "title": "O Método Maestro + Isolamento por Projeto",
-      "credits": "Baseado nos blueprints de Kazan e CarolT",
-      "intro": "Como escalar uma empresa ou agência com bots sem criar 30 agentes redundantes nem misturar dados de clientes.",
-      "rules": [
-        { "label": "Regra de ouro de criação", "text": "Só crie um agente fixo se o trabalho exigir conta, login ou memória própria. Tarefa pontual → Subagente; cálculo repetitivo → Script; passo a passo repetitivo → Skill; tarefa com horário → Rotina." },
-        { "label": "Papéis essenciais", "text": "Maestro (delega e cobra), 1 Especialista por processo/conta, Auditor (rodando em OUTRO modelo para revisar números sem viés) e Sentinela (segurança somente leitura)." },
-        { "label": "Separação de clientes", "text": "Compartilhe times de dev e conteúdo com 1 canal + 1 Wiki/pasta Shared por projeto. Para Suporte ao cliente, use sempre 1 agente exclusivo por negócio." },
-        { "label": "Erro vira código", "text": "Todo erro corrigido vira uma regra automática em script (ex.: checar_entrega.py: exige fonte, período, 'o que ficou sem fazer' e bloqueia vazamento de telefone/e-mail)." }
-      ]
-    },
-    {
-      "id": "tokens",
-      "badge": "Economia & Escala",
-      "title": "Checklist Anti-Torra de Tokens",
-      "credits": "Compilado de Gabriel Buzzi Venturi, Guilherme Bueno, Hugo, Guilherme Santos e Lucas Teles",
-      "intro": "Como rodar uma operação diária de conteúdo e código sem derreter a cota de 5 horas no primeiro turno.",
-      "rules": [
-        { "label": "Pirâmide de modelos", "text": "Opus (Medium/High) para diretores, código complexo e edição de vídeo; Sonnet para roteiros e pesquisas; Haiku, Gemini Pro ou DeepSeek/GLM para suporte e triagem." },
-        { "label": "Backup automático", "text": "Configure modelos/contas de backup no OpenBot para assumir a fila automaticamente se a cota principal pausar." },
-        { "label": "PDF nunca cru", "text": "Converta livros e documentos longos para Markdown ou use uma skill em Python para ler PDFs sob demanda — PDF nativo drena cota rápido." },
-        { "label": "Contexto e rotinas sob controle", "text": "Limite janelas longas a ~200k quando notar degradação e pause rotinas pesadas na madrugada." }
-      ]
-    },
-    {
-      "id": "oracle",
-      "badge": "Infraestrutura R$ 0",
-      "title": "Guia VPS Oracle Cloud Always Free (Pay-As-You-Go)",
-      "credits": "Baseado nos relatos de Rodrigo Ribeiro, Rafael Silva e Matheus Santos",
-      "intro": "Como conseguir uma VPS robusta no Brasil (12 GB a 24 GB de RAM) sem mensalidade para rodar o OpenBot 24/7.",
-      "rules": [
-        { "label": "Por que sair do Free puro?", "text": "Na conta gratuita padrão quase nunca há capacidade disponível em São Paulo e a Oracle pode desligar instâncias ociosas." },
-        { "label": "Ative o Pay-As-You-Go", "text": "Valide com um cartão de crédito com limite disponível (~US$ 100 / R$ 500–600). A Oracle faz uma pré-autorização de teste e estorna integralmente (pode levar minutos ou algumas horas)." },
-        { "label": "Trave o orçamento", "text": "Configure um alerta/limite de US$ 1 e mantenha o uso dentro dos limites Always Free (até 2–4 vCPU ARM, 12–24 GB RAM e 200 GB de disco). Dica: região EUA costuma ter mais vaga para 24 GB." },
-        { "label": "Deixe a IA configurar", "text": "Use o Claude Code ou a extensão Claude in Chrome para provisionar a VM, Docker e o OpenBot sem sofrimento no terminal." }
-      ]
-    }
   ],
   "analytics": {
     "daily": [
-      { "date": "23/11", "label": "Seg 23/11", "messages": 45, "activeMembers": 17, "note": "Início da janela analisada (noite)" },
-      { "date": "24/11", "label": "Ter 24/11", "messages": 489, "activeMembers": 88, "note": "Stack do Gabriel, polêmica T3 Code e debate de VPS" },
-      { "date": "25/11", "label": "Qua 25/11", "messages": 524, "activeMembers": 78, "note": "Oracle Free, Agentes.chat vs OpenBot e Gemini Neon" },
-      { "date": "26/11", "label": "Qui 26/11", "messages": 634, "activeMembers": 75, "note": "Pico da semana: tokens, Claude Duet, Stripe vs Asaas e TikTok" },
-      { "date": "27/11", "label": "Sex 27/11", "messages": 129, "activeMembers": 34, "note": "Parcial até 17h: WhatsApp, arquitetura de agência e Hex bilíngue" }
+      { "date": "23/11", "label": "Seg 23/11", "messages": 45, "activeMembers": 17, "note": "Início da janela (noite)" },
+      { "date": "24/11", "label": "Ter 24/11", "messages": 489, "activeMembers": 88, "note": "Stack do Gabriel, T3 Code e VPS" },
+      { "date": "25/11", "label": "Qua 25/11", "messages": 524, "activeMembers": 78, "note": "Oracle Free, Agentes.chat e Gemini Neon" },
+      { "date": "26/11", "label": "Qui 26/11", "messages": 634, "activeMembers": 75, "note": "Pico: tokens, Duet, Stripe vs Asaas" },
+      { "date": "27/11", "label": "Sex 27/11", "messages": 129, "activeMembers": 34, "note": "Parcial até 17h: WhatsApp e agências" }
     ],
     "hourly": [
       { "hour": 0, "messages": 2 },
@@ -789,23 +895,23 @@
       { "hour": 23, "messages": 46 }
     ],
     "topics": [
-      { "name": "Claude / Anthropic", "messages": 162 },
-      { "name": "OpenBot", "messages": 125 },
-      { "name": "VPS & Infra Cloud", "messages": 98 },
-      { "name": "ChatGPT / Codex", "messages": 44 },
-      { "name": "Redes Sociais & Conteúdo", "messages": 41 },
-      { "name": "WhatsApp & Automação", "messages": 29 },
-      { "name": "Gemini & Google Flow", "messages": 26 },
-      { "name": "T3 Code", "messages": 22 },
-      { "name": "Pagamentos (Stripe/Asaas)", "messages": 20 },
-      { "name": "MCP & Executor", "messages": 20 },
-      { "name": "Orca ADE", "messages": 18 },
-      { "name": "Voz-para-Texto", "messages": 17 },
-      { "name": "Áudio, Vídeo & Reuniões", "messages": 16 },
-      { "name": "Hermes", "messages": 15 },
-      { "name": "Tailscale / Ngrok", "messages": 14 },
-      { "name": "Grok / GrokBot", "messages": 14 },
-      { "name": "Agentes.chat", "messages": 12 }
+      { "name": "Claude / Anthropic", "messages": 162, "techId": "claude" },
+      { "name": "OpenBot", "messages": 125, "techId": "openbot" },
+      { "name": "VPS & Infra Cloud", "messages": 98, "techId": "vps-infra" },
+      { "name": "ChatGPT / Codex", "messages": 44, "techId": "chatgpt-codex" },
+      { "name": "Redes Sociais & Conteúdo", "messages": 41, "techId": null },
+      { "name": "WhatsApp & Automação", "messages": 29, "techId": "whatsapp-stack" },
+      { "name": "Gemini & Google Flow", "messages": 26, "techId": "gemini-flow" },
+      { "name": "T3 Code", "messages": 22, "techId": "t3code" },
+      { "name": "Pagamentos (Stripe/Asaas)", "messages": 20, "techId": "payments-email" },
+      { "name": "MCP & Executor", "messages": 20, "techId": null },
+      { "name": "Orca ADE", "messages": 18, "techId": "orca" },
+      { "name": "Voz para texto", "messages": 17, "techId": "voice-tools" },
+      { "name": "Áudio, Vídeo & Reuniões", "messages": 16, "techId": null },
+      { "name": "Hermes", "messages": 15, "techId": "hermes" },
+      { "name": "Tailscale / Ngrok", "messages": 14, "techId": null },
+      { "name": "Grok / GrokBot", "messages": 14, "techId": "grokbot" },
+      { "name": "Agentes.chat", "messages": 12, "techId": "agentes-chat" }
     ],
     "topContributors": [
       { "name": "Rafael Silva", "messages": 153 },
@@ -817,34 +923,17 @@
       { "name": "Hian Lucas", "messages": 60 },
       { "name": "Guilherme Bueno", "messages": 58 },
       { "name": "Elvis Serrão", "messages": 46 },
-      { "name": "Guilherme Santos", "messages": 44 },
-      { "name": "Guto", "messages": 41 },
-      { "name": "Ramiro Resende", "messages": 40 }
+      { "name": "Guilherme Santos", "messages": 44 }
     ],
     "geography": {
-      "sampleNote": "Baseado nas 63 entradas novas registradas com DDD/código de país no período (outros 44 entraram com nome exibido).",
+      "sampleNote": "63 entradas com DDD ou código de país visível no período (outros 44 entraram com nome exibido).",
       "regions": [
         { "name": "Sudeste", "count": 29, "states": "SP (19), MG (6), RJ (3), ES (1)" },
         { "name": "Sul", "count": 14, "states": "SC (5), PR (5), RS (4)" },
         { "name": "Nordeste", "count": 13, "states": "BA (4), PE (3), AL (2), CE (1), MA (1), PB (1), PI (1)" },
         { "name": "Norte", "count": 3, "states": "AC (1), AM (1), RO (1)" },
         { "name": "Centro-Oeste", "count": 3, "states": "GO (3)" },
-        { "name": "Internacional", "count": 1, "states": "Austrália (+61)" }
-      ],
-      "topDdds": [
-        { "ddd": "11", "region": "São Paulo (Capital/RM)", "uf": "SP", "count": 7 },
-        { "ddd": "47", "region": "Norte/Vale de SC", "uf": "SC", "count": 5 },
-        { "ddd": "19", "region": "Campinas/Região", "uf": "SP", "count": 5 },
-        { "ddd": "31", "region": "Belo Horizonte", "uf": "MG", "count": 3 },
-        { "ddd": "21", "region": "Rio de Janeiro", "uf": "RJ", "count": 3 },
-        { "ddd": "41", "region": "Curitiba", "uf": "PR", "count": 3 },
-        { "ddd": "51", "region": "Porto Alegre", "uf": "RS", "count": 3 },
-        { "ddd": "62", "region": "Goiânia", "uf": "GO", "count": 3 },
-        { "ddd": "81", "region": "Recife", "uf": "PE", "count": 3 },
-        { "ddd": "71", "region": "Salvador", "uf": "BA", "count": 2 },
-        { "ddd": "82", "region": "Maceió", "uf": "AL", "count": 2 },
-        { "ddd": "12", "region": "Vale do Paraíba", "uf": "SP", "count": 2 },
-        { "ddd": "18", "region": "Pres. Prudente", "uf": "SP", "count": 2 }
+        { "name": "Exterior", "count": 1, "states": "Austrália (+61)" }
       ],
       "allDdds": ["11", "12", "13", "15", "17", "18", "19", "21", "27", "31", "33", "34", "35", "41", "43", "44", "47", "51", "54", "62", "68", "69", "71", "74", "77", "81", "82", "83", "88", "89", "92", "99", "+61"]
     }

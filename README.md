@@ -1,26 +1,23 @@
-# Exército de Bots — Central de Insights da Comunidade
+# Exército de Bots: notas da semana
 
-Portal público de insights, curadoria de ferramentas, comparativos de tecnologias e FAQ vivo extraídos das conversas do grupo **GERAL** da comunidade **Exército de Bots** (23 a 27 de novembro de 2026).
+Portal público com os dados, debates de ferramentas, dúvidas frequentes, playbooks e projetos extraídos do grupo **GERAL** da comunidade **Exército de Bots** (23 a 27 de novembro de 2026).
 
-## O que você encontra aqui
+Site publicado: https://gmbueno.github.io/exercito-de-bots-insights/
 
-- **Radar de Tecnologias (Prós & Contras):** o que a comunidade elogiou, criticou e recomendou sobre OpenBot, Claude, Gemini, ChatGPT, Hermes, Agentes.chat, T3 Code, Orca, VPS, WhatsApp, Voz-para-texto e Pagamentos.
-- **FAQ da Galera:** as dúvidas mais recorrentes do grupo respondidas com base na experiência real dos membros.
-- **Stack & Ferramentas Recomendadas:** a stack completa compartilhada pelo Gabriel Buzzi Venturi, links úteis da comunidade e o kit open-source de segurança para IA.
-- **Pessoas & Projetos:** vitrine com iniciativas, produtos, automações e aprendizados reais compartilhados pelos membros.
-- **Playbooks Práticos:** arquitetura enxuta multi-agente (Método Maestro + operação em agência), checklist anti-torra de tokens e guia Oracle Cloud Always Free.
-- **Pulso da Comunidade:** métricas de atividade diária, horários de pico, temas em alta e distribuição geográfica por DDD.
+## Organização das abas
+
+- **Resumo & Dados:** 5 conclusões rápidas da semana, gráficos de volume diário, horários de pico, assuntos mais citados (clicáveis), top contribuidores e distribuição por DDD.
+- **Tecnologias:** tabela compacta com veredito em uma linha; clique em qualquer ferramenta para abrir prós, contras e quando usar em um painel lateral.
+- **Dúvidas & Guias:** 3 playbooks práticos (Método Maestro, economia de tokens e VPS Oracle grátis) e 14 dúvidas frequentes recolhidas com resumo de uma linha.
+- **Ferramentas & Links:** stack compartilhada pelo Gabriel Buzzi Venturi, links citados no grupo e 12 ferramentas open source de segurança.
+- **Projetos:** 18 projetos e operações da comunidade, filtráveis por área.
 
 ## Privacidade
 
-Nenhum número de telefone completo, e-mail pessoal ou export bruto de conversa está presente neste repositório. Apenas nomes de exibição públicos e códigos DDD agregados foram utilizados.
+Nenhum número de telefone completo, e-mail pessoal ou arquivo bruto de conversa existe neste repositório. Apenas nomes de exibição públicos e códigos DDD agregados aparecem nos dados.
 
-## Como rodar localmente
-
-O site é 100% estático (HTML, CSS e JavaScript puro), pronto para GitHub Pages:
+## Rodar localmente
 
 ```bash
 python3 -m http.server 8080
 ```
-
-Acesse `http://localhost:8080`.
