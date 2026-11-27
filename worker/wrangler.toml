@@ -1,0 +1,23 @@
+name = "exercitodebots-chat"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "exercitodebots.com/api/chat", zone_name = "exercitodebots.com" },
+  { pattern = "exercitodebots.com/api/health", zone_name = "exercitodebots.com" }
+]
+
+[vars]
+INSIGHTS_URL = "https://exercitodebots.com/data/insights.json"
+DECISIONS_MODEL = "liquid/d1.2-ultra"
+CHAT_MODEL = "anthropic/claude-haiku-5.5"
+
+[[ratelimits]]
+name = "CHAT_RATE_LIMIT"
+namespace_id = "27112601"
+
+[ratelimits.simple]
+limit = 4
+period = 60
