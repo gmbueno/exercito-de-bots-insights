@@ -16,7 +16,7 @@ Site publicado: https://exercitodebots.com/
 
 O botão **Pergunte ao bot** abre um chat sobre a semana analisada. O Liquid d1.2-ultra identifica o assunto e, quando a pessoa procura uma página, devolve um atalho. Para perguntas sobre o conteúdo, o Claude Haiku 5.5 responde em esforço médio com os dados públicos do portal.
 
-O GitHub Pages serve a interface. O Cloudflare Worker atende `/api/chat`, limita cada IP a 4 perguntas por minuto por região do Cloudflare e lê a chave pelo secret `OPENROUTER_API_KEY`. A chave dedicada tem um limite diário de US$ 1 na OpenRouter. O navegador guarda até três trocas de mensagens em memória para dar contexto à pergunta seguinte.
+O GitHub Pages serve a interface. O Cloudflare Worker atende `/api/chat`, limita cada IP a 4 perguntas por minuto e 15 por hora entre todas as regiões do Cloudflare e lê a chave pelo secret `OPENROUTER_API_KEY`. A chave dedicada tem um limite diário de US$ 1 na OpenRouter. O navegador guarda até três trocas de mensagens em memória para dar contexto à pergunta seguinte.
 
 Para publicar alterações no Worker, use `npx wrangler deploy` dentro de `worker/`. Para instalar ou trocar a chave, use `npx wrangler secret put OPENROUTER_API_KEY` no mesmo diretório. O endereço `/api/health` confirma que o Worker está no ar com o secret configurado.
 

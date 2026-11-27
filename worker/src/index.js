@@ -1,3 +1,5 @@
+import { DurableObject } from "cloudflare:workers";
+
 const ALLOWED_ORIGINS = new Set([
   "https://exercitodebots.com",
   "https://www.exercitodebots.com",
@@ -59,7 +61,7 @@ function corsHeaders(origin) {
   };
 }
 
-function jsonRes(body, status, origin) {
+function jsonRes(body, status, origin, headers = {}) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -67,6 +69,7 @@ function jsonRes(body, status, origin) {
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
       ...corsHeaders(origin),
+      ...headers,
     },
   });
 }
@@ -284,6 +287,39 @@ ${context}`;
   return answer ? { answer } : { status: 502 };
 }
 
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+
+export class ChatRateLimit extends DurableObject {
+  async allow() {
+    return this.ctx.storage.transaction(async (tx) => {
+      const now = Date.now();
+      const previous = await tx.get("requests") ?? [];
+      const recent = previous.filter((time) => time > now - HOUR);
+      const lastMinute = recent.filter((time) => time > now - MINUTE);
+      if (lastMinute.length >= 4) return lastMinute[0] + MINUTE - now;
+      if (recent.length >= 15) return recent[0] + HOUR - now;
+
+      recent.push(now);
+      await tx.put("requests", recent);
+      await tx.setAlarm(now + HOUR);
+      return 0;
+    });
+  }
+
+  async alarm() {
+    await this.ctx.storage.transaction(async (tx) => {
+      const requests = await tx.get("requests") ?? [];
+      const expiresAt = (requests.at(-1) ?? 0) + HOUR;
+      if (expiresAt > Date.now()) {
+        await tx.setAlarm(expiresAt);
+      } else {
+        await tx.delete("requests");
+      }
+    });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
@@ -315,9 +351,19 @@ export default {
       return jsonRes({ error: "Escreva uma pergunta de até 500 caracteres." }, 400, origin);
     }
 
-    const { success } = await env.CHAT_RATE_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "unknown" });
-    if (!success) {
-      return jsonRes({ error: "Muitas perguntas seguidas. Espere um minuto ou use a busca na barra do site." }, 429, origin);
+    const ip = request.headers.get("CF-Connecting-IP");
+    let retryAfter;
+    try {
+      if (!ip) throw new Error("Missing visitor address");
+      retryAfter = await env.CHAT_RATE_LIMIT.getByName(ip).allow();
+    } catch {
+      return jsonRes({ error: "Chat indisponível no momento. Use a busca na barra do site." }, 503, origin);
+    }
+    if (retryAfter > 0) {
+      const wait = retryAfter > MINUTE ? `${Math.ceil(retryAfter / MINUTE)} min` : "um minuto";
+      return jsonRes({
+        error: `Muitas perguntas seguidas. Espere ${wait} ou use a busca na barra do site.`,
+      }, 429, origin, { "Retry-After": String(Math.ceil(retryAfter / 1000)) });
     }
 
     const history = readHistory(payload.history);

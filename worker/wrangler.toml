@@ -14,10 +14,10 @@ INSIGHTS_URL = "https://exercitodebots.com/data/insights.json"
 DECISIONS_MODEL = "liquid/d1.2-ultra"
 CHAT_MODEL = "anthropic/claude-haiku-5.5"
 
-[[ratelimits]]
+[[durable_objects.bindings]]
 name = "CHAT_RATE_LIMIT"
-namespace_id = "27112601"
+class_name = "ChatRateLimit"
 
-[ratelimits.simple]
-limit = 4
-period = 60
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRateLimit"]
