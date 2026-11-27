@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/chat.css" />
 </head>
 <body>
   <div class="bg-noise" aria-hidden="true"></div>
@@ -47,6 +48,17 @@
           </svg>
           <span>Buscar</span>
           <kbd>/</kbd>
+        </button>
+        <button id="openChat" class="chat-trigger" type="button" aria-label="Pergunte ao bot" aria-haspopup="dialog" aria-controls="siteChat">
+          <svg class="chat-avatar" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+            <path d="M16 3.2a4 4 0 0 1 4 0l10 5.8a4 4 0 0 1 2 3.5v11a4 4 0 0 1-2 3.5l-10 5.8a4 4 0 0 1-4 0L6 27a4 4 0 0 1-2-3.5v-11a4 4 0 0 1 2-3.5Z"/>
+            <path class="chat-avatar-glint" d="m9 12 9-5 6 3.5"/>
+            <g class="chat-eyes">
+              <ellipse cx="13" cy="18" rx="2.2" ry="3.1"/>
+              <ellipse cx="23" cy="18" rx="2.2" ry="3.1"/>
+            </g>
+          </svg>
+          <span>Pergunte ao bot</span>
         </button>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -358,10 +370,42 @@
     </div>
   </div>
 
+  <dialog id="siteChat" class="site-chat" aria-labelledby="chatTitle">
+    <header class="chat-header">
+      <div>
+        <h2 id="chatTitle">Pergunte ao bot</h2>
+        <p>Exército de Bots · 23 a 27/11</p>
+      </div>
+      <button id="closeChat" class="icon-btn" type="button" aria-label="Fechar chat" autofocus>✕</button>
+    </header>
+    <div class="chat-scroll" id="chatScroll">
+      <p class="chat-intro">Curioso sobre alguma ferramenta, guia ou projeto da turma?</p>
+      <div class="chat-starters" id="chatStarters" aria-label="Perguntas sugeridas">
+        <button type="button">Como economizar tokens?</button>
+        <button type="button">Onde está o guia da Oracle?</button>
+        <button type="button">Quais projetos a turma está montando?</button>
+      </div>
+      <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-label="Conversa"></div>
+      <p id="chatPending" class="chat-pending" role="status" hidden>Procurando no portal…</p>
+    </div>
+    <form id="chatForm" class="chat-form">
+      <div class="chat-compose">
+        <textarea id="chatInput" aria-label="Sua pergunta" placeholder="Escreva uma pergunta" maxlength="500" rows="2" required></textarea>
+        <button id="sendChat" class="chat-send" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5m-6 6 6-6 6 6"/>
+          </svg>
+        </button>
+      </div>
+      <small>As perguntas passam pela OpenRouter. Evite dados pessoais.</small>
+    </form>
+  </dialog>
+
   <!-- FLOATING CHART TOOLTIP -->
   <div id="chartTooltip" class="chart-tooltip" hidden></div>
 
   <script src="./scripts/charts.js" defer></script>
   <script src="./scripts/app.js" defer></script>
+  <script src="./scripts/chat.js" defer></script>
 </body>
 </html>

@@ -110,6 +110,19 @@
     });
   }
 
+  function openChatDestination({ view, drawerKind, drawerId }) {
+    if (!VIEWS.includes(view)) return;
+    setView(view);
+    const items = { tech: state.data?.technologies, playbook: state.data?.playbooks }[drawerKind];
+    const index = items?.findIndex((item) => item.id === drawerId) ?? -1;
+    if (index >= 0) {
+      openDrawer(drawerKind, items, index);
+      document.querySelector("#detailDrawer button[data-close-drawer]").focus();
+    } else {
+      document.querySelector(`.view-tab[data-view="${view}"]`).focus();
+    }
+  }
+
   /* Slide-Over Detail Drawer */
   function openDrawer(kind, list, index) {
     state.drawerKind = kind;
@@ -738,6 +751,7 @@
     input.addEventListener("input", () => renderResults(input.value));
 
     document.addEventListener("keydown", (e) => {
+      if (document.getElementById("siteChat")?.open) return;
       const tag = document.activeElement?.tagName;
       const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
@@ -758,6 +772,7 @@
     initViewNav();
     initDrawerControls();
     initGlobalSearch();
+    document.addEventListener("chat:navigate", (event) => openChatDestination(event.detail));
 
     try {
       const res = await fetch("./data/insights.json");
