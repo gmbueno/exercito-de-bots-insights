@@ -2,31 +2,35 @@
   "meta": {
     "community": "Exército de Bots",
     "group": "GERAL",
-    "period": "23 a 27 de novembro de 2026",
-    "daysAnalyzed": 5
+    "period": "20 a 30 de novembro de 2026",
+    "daysAnalyzed": 11,
+    "periodShort": "20 a 30/11/2026",
+    "cutoff": "30/11/2026 às 12h36",
+    "attachments": 211
   },
   "kpis": {
-    "userMessages": 1821,
-    "activeMembers": 160,
-    "questionsAsked": 327,
+    "userMessages": 4143,
+    "activeMembers": 254,
+    "questionsAsked": 752,
     "questionSharePct": 18,
-    "linksShared": 72,
-    "mediaShared": 82,
-    "uniqueDdds": 32,
-    "statesRepresented": 18,
-    "internationalJoins": 1,
-    "wordsExchanged": 22991,
-    "peakDay": "26/11",
-    "peakDayMessages": 634,
-    "peakHours": "17h às 19h"
+    "linksShared": 126,
+    "mediaShared": 219,
+    "uniqueDdds": 25,
+    "statesRepresented": 13,
+    "internationalJoins": 2,
+    "wordsExchanged": 53305,
+    "peakDay": "27/11",
+    "peakDayMessages": 752,
+    "peakHours": "17h às 20h",
+    "peakHoursMessages": 1066
   },
   "highlights": [
     {
       "id": "hl-assinatura",
       "tag": "Custos",
-      "title": "Assinatura sai muito mais barato do que pagar API",
-      "tldr": "Conectar Claude Max, GPT ou Gemini Pro no OpenBot evita a conta salgada por token.",
-      "detail": "Quem simulou o próprio consumo na API desistiu rápido. Artur resumiu o sentimento do grupo: pagar API direta é como comer em restaurante caro e sair com fome. O padrão adotado foi usar assinaturas mensais para os agentes e reservar os créditos bônus de API dos planos Max e Ultra para sistemas externos com Haiku.",
+      "title": "Assinatura e API entram em contas diferentes",
+      "tldr": "Compare seu volume real e confira se a conexão usa a assinatura ou a cobrança da API.",
+      "detail": "A diferença apareceu desde 20/11, quando a turma discutiu se o saldo da API vinha junto com o plano. Assinaturas foram vistas como opção mais previsível para uso interativo. Uma API tem cota e cobrança próprias e pode servir melhor a um sistema externo com teto de gasto. A comparação depende do modelo, dos termos da integração e do volume.",
       "accent": "emerald"
     },
     {
@@ -41,25 +45,33 @@
       "id": "hl-vps",
       "tag": "Infra",
       "title": "Servidor ligado o dia inteiro virou prioridade",
-      "tldr": "4 GB de RAM já dão conta do OpenBot; Oracle Always Free, Contabo e Hostinger lideram.",
-      "detail": "Rodar agentes no notebook pessoal incomoda assim que a máquina entra em repouso. A turma se dividiu entre a VPS gratuita da Oracle (12 a 24 GB de RAM ativando o Pay-As-You-Go), Contabo para muita RAM barata, Hostinger pela facilidade, Hetzner pela estabilidade em IPv4 e opções PaaS como GuaraCloud.",
+      "tldr": "VPS permite rodar rotinas com o computador desligado. A turma também testou máquinas locais sempre ligadas.",
+      "detail": "O grupo comparou Oracle, Contabo, Hetzner e Hostinger com máquinas locais. A disponibilidade da cota, a região e a manutenção mudam o custo. Em 28/11, a calculadora da Oracle foi indicada para estimar a configuração antes de provisionar.",
       "accent": "amber"
     },
     {
       "id": "hl-tokens",
-      "tag": "Gargalo",
-      "title": "Limite de 5 horas do Claude é a dor mais frequente",
-      "tldr": "Misturar modelos por função e parar de subir PDF cru resolve boa parte do problema.",
-      "detail": "Quando o Gabriel perguntou qual era o maior entrave do curso, o consumo de tokens liderou na hora. Quem estabilizou a conta deixou Opus só para gerentes, código e edição; moveu roteiros para Sonnet; colocou suporte em Haiku ou DeepSeek; e ativou modelos de backup no OpenBot.",
+      "tag": "Tokens",
+      "title": "Repasse de contexto pode gastar mais que a tarefa",
+      "tldr": "Em um fluxo medido, quase 70% dos tokens foram gastos para reler contexto de outros bots.",
+      "detail": "Em 29/11, Elvis Serrão relatou que quase 70% dos tokens no seu teste iam para agentes relendo o contexto uns dos outros. Ele concentrou etapas que dependiam das mesmas informações e passou a enviar só o necessário quando uma tarefa mudava de agente. No dia 21, a turma também discutiu trocar verificações programadas por scripts quando o trabalho não exige um modelo.",
       "accent": "rose"
     },
     {
       "id": "hl-whatsapp",
       "tag": "WhatsApp",
-      "title": "API oficial cobra por mensagem, mas não derruba o chip",
-      "tldr": "Disparo em massa pede Meta oficial; leitura pessoal roda tranquila no wacli ou pasta local.",
-      "detail": "A cobrança por mensagem da Meta pesou para quem atende em volume (Matheus comparou o aumento ao custo de um funcionário). Mesmo assim, quem precisa disparar 2.000 mensagens ou proteger um número comercial evita APIs não oficiais. Para leitura pessoal sem envio, wacli e acesso à base local reduzem bastante o risco.",
+      "title": "WhatsApp de empresa pede uma integração documentada",
+      "tldr": "A turma comparou leitura e atendimento. Para clientes, confira preço, consentimento e regras de envio.",
+      "detail": "O grupo levantou riscos e custos de ferramentas não oficiais desde os primeiros dias. A conversa de 28/11 voltou à cobrança do WhatsApp Business. Os valores discutidos eram relatos e podem variar por país, tipo de mensagem e provedor. Consulte a documentação da Meta antes de estimar custo ou colocar um número de produção em operação.",
       "accent": "violet"
+    },
+    {
+      "id": "hl-render",
+      "tag": "Vídeo",
+      "title": "Dá para validar o fluxo de vídeo com uma cena",
+      "tldr": "Scripts cuidam da renderização. Pesquisa, roteiro e revisão podem ficar em etapas com entradas curtas.",
+      "detail": "Em 27 e 29/11 apareceram experiências com Blender, Three.js e geração automática de vídeos. Uma operação separava pesquisa, modelagem e revisão, com Blender rodando na máquina. Outra mantinha as etapas no mesmo chat para evitar repassar todo o contexto. Um teste curto ajuda a medir o custo por vídeo e achar a etapa que mais exige revisão.",
+      "accent": "cyan"
     }
   ],
   "technologies": [
@@ -68,7 +80,7 @@
       "name": "Claude (Opus 5.5, Sonnet, Fable, Haiku)",
       "shortName": "Claude",
       "category": "Modelos de IA",
-      "mentions": 162,
+      "mentions": 285,
       "sentiment": "Aprovado",
       "sentimentType": "positive",
       "tldr": "Principal modelo do grupo para código e vídeo; o limite de 5h no plano de US$ 100 aperta em produção.",
@@ -91,10 +103,10 @@
       "name": "OpenBot",
       "shortName": "OpenBot",
       "category": "Orquestradores",
-      "mentions": 125,
+      "mentions": 265,
       "sentiment": "Aprovado",
       "sentimentType": "positive",
-      "tldr": "Melhor porta de entrada para times de agentes e app mobile; menos indicado para codar 5 tasks ao mesmo tempo.",
+      "tldr": "Bom para coordenar agentes e rotinas. Para programar em vários repositórios, parte da turma prefere T3, Orca ou o terminal.",
       "summary": "Ferramenta central do curso. A galera gosta da interface, do aplicativo de celular e da comunicação nativa entre agentes, mas prefere separar o desenvolvimento pesado em outra ferramenta.",
       "pros": [
         "Interface limpa, app mobile elogiado e curva de aprendizado baixa comparada ao Hermes.",
@@ -106,7 +118,8 @@
         "Mistura contexto ou fica lento ao rodar 4 ou 5 tarefas complexas de código em paralelo.",
         "Rodando local, para tudo quando o computador desliga.",
         "Créditos próprios saem mais caros do que conectar a assinatura do Claude ou GPT.",
-        "Ditado por voz embutido ainda fica atrás de Wispr Flow, Hex e Handy."
+        "Ditado por voz embutido ainda fica atrás de Wispr Flow, Hex e Handy.",
+        "No teste de 29/11, passar histórico inteiro entre agentes inflou o consumo de tokens."
       ],
       "whenToUse": "Operação diária, marketing, conteúdo e coordenação de equipes. Para desenvolvimento pesado, acione T3 Code ou Orca via MCP."
     },
@@ -115,13 +128,13 @@
       "name": "VPS e PaaS (Oracle, Contabo, Hostinger, Hetzner, GuaraCloud)",
       "shortName": "VPS & Cloud",
       "category": "Infraestrutura",
-      "mentions": 98,
+      "mentions": 135,
       "sentiment": "Aprovado",
       "sentimentType": "positive",
-      "tldr": "4 GB de RAM já sobram para o OpenBot; a escolha depende de orçamento, latência no Brasil e paciência com Linux.",
-      "summary": "Segundo assunto técnico mais quente da semana. Quem rodava local migrou para nuvem para não depender de notebook ligado.",
+      "tldr": "Há relatos de operação leve com 4 GB de RAM. Dimensione pela carga, pelas filas e pelos serviços que vão rodar juntos.",
+      "summary": "A turma comparou servidor local, VPS e serviços gerenciados. Em 28/11, a calculadora da Oracle voltou à conversa para conferir custos antes de provisionar.",
       "pros": [
-        "Oracle Always Free (no modo Pay-As-You-Go): 12 a 24 GB de RAM e 200 GB de disco por R$ 0/mês com servidor em SP.",
+        "A Oracle publicou uma calculadora para estimar a configuração. A turma relatou uso da cota gratuita em alguns cenários.",
         "Contabo entrega muita RAM barata (de EUR 5,50 até R$ 90 a R$ 130 por 24 GB RAM e 8 vCPU).",
         "Hetzner (EUR 3,69 a EUR 5/mês) tem ótimo histórico de uptime em IPv4.",
         "Hostinger (~R$ 60/mês com 16 GB RAM) agrada pela simplicidade; GuaraCloud e Coolify eliminam trabalho de sysadmin."
@@ -132,14 +145,14 @@
         "Hetzner não tem datacenter no Brasil e sofreu incidentes recorrentes em IPv6.",
         "Dólar alto com IOF encarece faturas internacionais frente a provedores brasileiros."
       ],
-      "whenToUse": "Custo zero: Oracle Pay-As-You-Go. Simplicidade em reais: Hostinger ou GuaraCloud. Máxima RAM por real: Contabo ou Hetzner."
+      "whenToUse": "Compare volume, região, RAM, manutenção e custo total. Use a calculadora do provedor para validar a configuração antes de provisionar."
     },
     {
       "id": "chatgpt-codex",
       "name": "ChatGPT, Codex e GPT Image 2",
       "shortName": "ChatGPT / Codex",
       "category": "Modelos de IA",
-      "mentions": 44,
+      "mentions": 43,
       "sentiment": "Complementar",
       "sentimentType": "mixed",
       "tldr": "Ótimo parceiro do Claude para imagens realistas e volume sem trava de 5h; fuja do plano Go.",
@@ -160,29 +173,27 @@
       "name": "WhatsApp (API Oficial, WAHA, Evolution, MCP, wacli)",
       "shortName": "WhatsApp",
       "category": "Canais",
-      "mentions": 29,
+      "mentions": 64,
       "sentiment": "Cuidado",
       "sentimentType": "warning",
-      "tldr": "Ferramenta não oficial cai fácil em disparo; API oficial protege o número, mas cobra por mensagem.",
-      "summary": "Tema que mais gera medo em iniciantes. O risco real depende de volume e de você estar apenas lendo conversas ou disparando mensagens frias.",
+      "tldr": "Para clientes, compare integrações oficiais por preço, permissões e regras de envio.",
+      "summary": "O grupo comparou leitura de conversas, protótipos e atendimento comercial. São usos com permissões e riscos diferentes.",
       "pros": [
-        "API Oficial (Meta ou 360dialog) reduz muito o risco de ban e permite recorrer se algo acontecer.",
-        "WAHA self-hosted e WhatsApp MCP (BrOrlandi) conectam rápido para protótipos e uso moderado.",
-        "wacli sincroniza conversas para busca offline; ler a pasta local do WhatsApp no PC evita risco de envio.",
-        "Evolution API segurou 1 mês sem bloqueio com intervalos aleatórios, horário comercial e opt-out automático."
+        "A plataforma da Meta documenta API, regras de envio, modelos de mensagem e webhooks.",
+        "MCP e wacli apareceram em relatos de protótipos e consulta de conversas."
       ],
       "cons": [
-        "Cobrança por mensagem da Meta encarece muito operações com volume alto (360dialog soma ~EUR 50/mês pela coexistência).",
-        "Z-API, Evolution, WAHA e GoWA bloqueiam rápido com disparos em massa ou cadência fixa (tipo a cada 10s)."
+        "Soluções não oficiais podem sofrer bloqueios e mudanças de compatibilidade.",
+        "O custo da integração oficial varia por tipo de mensagem, país e provedor."
       ],
-      "whenToUse": "Número principal da empresa ou disparo em massa: API oficial. Assistente pessoal para ler grupos: wacli ou MCP só leitura."
+      "whenToUse": "Para atendimento comercial, comece pela API oficial e pelas regras de consentimento. Separe testes de leitura da operação de clientes."
     },
     {
       "id": "gemini-flow",
       "name": "Gemini (Neon, Hydrogen, Flash Lite 3) e Google Flow",
       "shortName": "Gemini & Flow",
       "category": "Modelos de IA",
-      "mentions": 26,
+      "mentions": 45,
       "sentiment": "Aprovado",
       "sentimentType": "positive",
       "tldr": "Gemini Neon surpreendeu em motion e menos restrições; Google Flow virou padrão para cenas de vídeo.",
@@ -195,7 +206,8 @@
       ],
       "cons": [
         "Modelos antigos (ou uso direto no app web padrão) ainda erram bastante em tradução longa.",
-        "Modo High do Neon consome cota depressa se ficar ligado em tarefas simples."
+        "Modo High do Neon consome cota depressa se ficar ligado em tarefas simples.",
+        "Em 29/11, houve dúvidas sobre a conexão por assinatura. Os relatos não estabelecem uma regra de bloqueio. A API tem cobrança e cota próprias."
       ],
       "whenToUse": "Segundo provedor para dividir carga com o Claude, motion/animações (Neon), visão barata (Flash Lite 3) e cenas de vídeo (Flow)."
     },
@@ -204,7 +216,7 @@
       "name": "Pagamentos e E-mail (Asaas, Stripe, RevenueCat, Resend)",
       "shortName": "Pagamentos & E-mail",
       "category": "Negócio",
-      "mentions": 26,
+      "mentions": 20,
       "sentiment": "Aprovado",
       "sentimentType": "positive",
       "tldr": "Asaas venceu para começar no Brasil com Pix; Stripe e RevenueCat mandam fora e em apps.",
@@ -227,7 +239,7 @@
       "name": "T3 Code",
       "shortName": "T3 Code",
       "category": "Código",
-      "mentions": 22,
+      "mentions": 45,
       "sentiment": "Dividido",
       "sentimentType": "mixed",
       "tldr": "Ágil para construir apps no dia a dia, mas a polêmica de telemetria afastou quem lida com código sensível.",
@@ -248,7 +260,7 @@
       "name": "Orca (ADE)",
       "shortName": "Orca",
       "category": "Código",
-      "mentions": 18,
+      "mentions": 46,
       "sentiment": "Aprovado",
       "sentimentType": "positive",
       "tldr": "Melhor opção do grupo para rodar 4 ou 5 tarefas de programação em paralelo sem bagunçar contexto.",
@@ -268,7 +280,7 @@
       "name": "Voz para texto (Wispr Flow, Hex, Handy, FluidVoice)",
       "shortName": "Voz para texto",
       "category": "Produtividade",
-      "mentions": 17,
+      "mentions": 40,
       "sentiment": "Aprovado",
       "sentimentType": "positive",
       "tldr": "Falar virou o jeito padrão de dar contexto aos bots; Hex é grátis, mas mistura PT/EN para alguns.",
@@ -289,7 +301,7 @@
       "name": "Claude Duet",
       "shortName": "Claude Duet",
       "category": "Orquestradores",
-      "mentions": 16,
+      "mentions": 18,
       "sentiment": "Em teste",
       "sentimentType": "mixed",
       "tldr": "Vale entrar na fila pelos 1 a 3 resets grátis no Claude; como produto ainda é cru e queima tokens.",
@@ -311,7 +323,7 @@
       "name": "Hermes",
       "shortName": "Hermes",
       "category": "Orquestradores",
-      "mentions": 15,
+      "mentions": 27,
       "sentiment": "Aprovado (Técnico)",
       "sentimentType": "positive",
       "tldr": "Motor mais elogiado para produção, mas interface atual trava iniciantes; todos esperam o redesign.",
@@ -332,7 +344,7 @@
       "name": "Grok e GrokBot",
       "shortName": "GrokBot",
       "category": "Orquestradores",
-      "mentions": 14,
+      "mentions": 34,
       "sentiment": "Dividido",
       "sentimentType": "mixed",
       "tldr": "Serve para quem já tem contexto montado em uso pequeno; perde em flexibilidade para o OpenBot.",
@@ -353,7 +365,7 @@
       "name": "Agentes.chat",
       "shortName": "Agentes.chat",
       "category": "Orquestradores",
-      "mentions": 12,
+      "mentions": 29,
       "sentiment": "Dividido",
       "sentimentType": "mixed",
       "tldr": "Excelente quando vários humanos e bots trabalham nos mesmos canais; sofreu com lentidão recente.",
@@ -376,7 +388,7 @@
       "name": "DeepSeek e GLM 5.3 Flash",
       "shortName": "DeepSeek & GLM",
       "category": "Modelos de IA",
-      "mentions": 11,
+      "mentions": 15,
       "sentiment": "Complementar",
       "sentimentType": "mixed",
       "tldr": "Bons como plano B e subagentes baratos; mais lentos e evitados em dados corporativos sensíveis.",
@@ -396,7 +408,7 @@
       "name": "MausBot e Compozy",
       "shortName": "MausBot & Compozy",
       "category": "Orquestradores",
-      "mentions": 9,
+      "mentions": 7,
       "sentiment": "Nicho",
       "sentimentType": "mixed",
       "tldr": "Opções técnicas para alto volume autônomo; opiniões divididas sobre usabilidade e consumo.",
@@ -410,6 +422,46 @@
         "Outros testadores acharam o MausBot inferior ao OpenBot na rotina."
       ],
       "whenToUse": "Apenas se você já domina a base e precisa escalar implementação autônoma de código."
+    },
+    {
+      "id": "video-render",
+      "name": "Blender, Three.js e Remotion",
+      "shortName": "Renderização de vídeo",
+      "category": "Vídeo & Conteúdo",
+      "sentiment": "Em teste",
+      "sentimentType": "mixed",
+      "tldr": "Blender para cenas 3D e render local. Three.js e Remotion apareceram em fluxos programáticos.",
+      "summary": "Nos dias 27 e 29/11, a turma mostrou ou discutiu cenas, roteiros e vídeos automatizados. O melhor arranjo depende da complexidade da cena e de quantas revisões ela pede.",
+      "pros": [
+        "Separar renderização de roteiro ajuda a repetir uma etapa sem gastar tokens para refazer as outras.",
+        "Uma cena curta permite testar câmera, áudio, renderização e revisão antes de montar o vídeo inteiro."
+      ],
+      "cons": [
+        "Pesquisa visual e modelagem de referências podem consumir mais do que a renderização.",
+        "O grupo não comparou custos em condições controladas."
+      ],
+      "whenToUse": "Experimente onde um vídeo usa cenas reutilizáveis. Comece com uma cena e meça tempo, tokens e retrabalho.",
+      "mentions": 18
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "shortName": "OpenRouter",
+      "category": "Modelos de IA",
+      "sentiment": "Depende do fluxo",
+      "sentimentType": "mixed",
+      "tldr": "API para escolher modelos. Vale separar o orçamento de automações do orçamento das assinaturas.",
+      "summary": "O grupo discutiu a cobrança por uso em fluxos de agentes no dia 20. Para aplicações externas com chamadas pequenas, o caso muda: o chat do portal usa uma chave dedicada com teto de gasto.",
+      "pros": [
+        "Permite selecionar um modelo de triagem e outro de resposta.",
+        "Uma chave dedicada facilita isolar o gasto de uma aplicação."
+      ],
+      "cons": [
+        "Cotas e preços são separados das assinaturas dos aplicativos.",
+        "Loops e repasses de contexto podem multiplicar consumo."
+      ],
+      "whenToUse": "Bots de um serviço externo com uso medido, chave no servidor e limite de gasto.",
+      "mentions": 3
     }
   ],
   "faqs": [
@@ -425,25 +477,25 @@
       "id": "faq-usage-billing",
       "category": "Custos",
       "question": "Apareceu um valor alto em 'Usage' no OpenBot. Vou ter que pagar por fora?",
-      "tldr": "Não. Se você conectou sua assinatura do Claude ou GPT, o número é só uma simulação de quanto custaria via API.",
+      "tldr": "Depende da conexão. Confira o provedor ativo e a fatura antes de tomar o valor como cobrança.",
       "answeredBy": ["Guilherme Santos", "Matheus Rufino", "Cezar Praxedes"],
-      "answer": "Aquele valor em dólares assusta no começo, mas não gera cobrança extra quando o provedor é sua assinatura mensal (Claude Pro/Max, ChatGPT Plus/Pro, Gemini). Ele só mostra quanto aquele volume custaria se você estivesse pagando token avulso por API. A recomendação unânime do grupo é conectar sua assinatura e evitar comprar créditos diretos no OpenBot."
+      "answer": "No grupo, o valor exibido no Usage foi descrito como uma estimativa para conexões por assinatura. Se a conexão usa uma chave de API, os custos seguem a conta da API, que tem cota e fatura próprias. Veja qual conexão atendeu à tarefa e compare o registro do provedor com os valores da ferramenta."
     },
     {
       "id": "faq-save-tokens",
       "category": "Custos",
       "question": "Como parar de estourar o limite de 5 horas do Claude?",
-      "tldr": "Use Opus só em gerentes, código e vídeo; jogue o resto em Sonnet, Haiku ou Gemini e nunca suba PDF cru.",
+      "tldr": "Separe modelos por tarefa e confira quanto custa repassar o contexto de um agente para outro.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Guilherme Bueno", "Hugo", "Guilherme Santos", "Nicolas Novis"],
-      "answer": "Cinco medidas que resolveram na prática: 1) Deixe Opus (Medium ou High) nos agentes gestores, programação e edição; passe roteiros e pesquisas para Sonnet; coloque suporte em Haiku ou DeepSeek. 2) Cadastre modelos ou contas de backup no OpenBot para a fila não travar. 3) Desligue rotinas pesadas durante a madrugada. 4) Converta PDFs longos para Markdown ou leia via skill em Python, porque PDF cru devora cota. 5) Reduza a janela de contexto para 200k se o modelo começar a perder qualidade em 400k."
+      "answer": "A turma reservou modelos maiores para trabalho difícil, usou modelos menores para triagem e evitou enviar documentos inteiros onde só precisavam de trechos. Em 29/11, um teste mostrou quase 70% do gasto na releitura de contexto entre agentes. Meça um fluxo antes e depois de encurtar os repasses ou de juntar etapas parecidas."
     },
     {
       "id": "faq-whatsapp-ban",
       "category": "WhatsApp",
       "question": "Vou perder meu número do WhatsApp conectando um agente?",
-      "tldr": "Disparo em massa em API não oficial derruba o número. Para empresa, vá de API oficial; para leitura pessoal, wacli ou base local.",
+      "tldr": "Use uma integração oficial para atendimento comercial e confira as regras antes de usar o número de produção.",
       "answeredBy": ["Thales", "Matheus", "Marcus Neves", "CarolT", "Gabriel"],
-      "answer": "Os bloqueios acontecem principalmente com ferramentas não oficiais (Z-API, Evolution, WAHA, GoWA) fazendo disparos em massa ou em intervalos fixos de robô (tipo 1 mensagem a cada 10s). Para atendimento empresarial crítico ou listas de 2.000 contatos, a API Oficial da Meta custa por mensagem, mas protege o chip e permite contestar bloqueios. Se você só quer ler e resumir seus próprios grupos sem enviar, o wacli (sincronização offline) ou a leitura da pasta local do WhatsApp no PC tem risco bem baixo."
+      "answer": "O grupo relatou bloqueios e dificuldades com conectores não oficiais. A Meta documenta como integrar o canal, obter consentimento e enviar mensagens. Valide as permissões e o custo com o provedor, e teste fora do número principal antes de atender clientes."
     },
     {
       "id": "faq-which-vps",
@@ -473,9 +525,9 @@
       "id": "faq-webhooks",
       "category": "Infraestrutura",
       "question": "Como receber webhooks no OpenBot (VPS vs. máquina local)?",
-      "tldr": "A versão 0.78+ já tem webhook nativo. Na VPS basta expor a rota; no PC local, Tailscale Funnel substitui o ngrok.",
+      "tldr": "Teste o evento de confirmação num endpoint próprio, valide a assinatura e ignore repetições.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Wellington", "Emmanuel"],
-      "answer": "Na VPS você pode pedir ao próprio agente para criar a rota, gerar a chave secreta e entregar a URL pública. Rodando em casa, o Gabriel não recomenda expor porta para a internet se você não domina segurança. Para quem é técnico, o comando 'tailscale funnel 3000' cria uma URL HTTPS pública grátis sem abrir porta no roteador. Apenas coloque o webhook em uma porta separada do seu painel privado."
+      "answer": "A dúvida voltou em 28/11: como receber a confirmação de pagamento e disparar uma rotina. Confira o evento correto no provedor e valide a assinatura antes de executar qualquer ação. Guarde o ID do evento para uma entrega repetida não disparar a rotina duas vezes. Em casa, exponha só a rota de webhook e mantenha o painel privado."
     },
     {
       "id": "faq-images-video",
@@ -524,6 +576,38 @@
       "tldr": "Auto-compact é normal; mude ordenação do OpenBot para Manual; use a transferência nativa para levar agentes à VPS.",
       "answeredBy": ["Gabriel Buzzi Venturi", "Guilherme Santos", "Pedro Afonso", "Rafael Silva"],
       "answer": "1) Auto-compact no Claude: a conversa chegou no limite de contexto e foi resumida automaticamente. Pode seguir no mesmo projeto sem abrir outro. 2) Chats pulando no OpenBot: troque a ordenação de 'Não lidos' para 'Manual'. 3) Migrar do PC para a VPS: use a opção de transferência/exportação dentro do próprio OpenBot e importe no novo servidor (os agentes vão completos; o histórico antigo de conversas fica para trás)."
+    },
+    {
+      "id": "faq-handoff",
+      "category": "Custos",
+      "question": "Por que uma conversa entre dois bots gasta tantos tokens?",
+      "tldr": "Cada agente pode reler o histórico recebido. Envie objetivo, entrada mínima e resultado esperado.",
+      "answer": "Elvis relatou um teste em 29/11 no qual quase 70% do gasto vinha de contexto repassado. Atribua etapas que usam o mesmo material a um agente, e passe só um resumo com referência ao restante. A comparação vale por fluxo, já que o custo depende do modelo e do que é enviado.",
+      "answeredBy": ["Elvis Serrão", "Vinicius Carvalho"]
+    },
+    {
+      "id": "faq-migracao",
+      "category": "Infraestrutura",
+      "question": "Como mudar meus agentes de computador ou de ferramenta?",
+      "tldr": "Ao mudar de máquina, teste exportar as configurações. Ao mudar de ferramenta, valide um agente primeiro.",
+      "answer": "Em 21/11, um membro apontou o recurso de exportação de configurações do OpenBot. Em 29/11, para trazer agentes do Claude, a sugestão foi reunir contexto, ferramentas e instruções e fazer um piloto com um agente. Confira rotinas, permissões e arquivos antes de desativar a instalação antiga. Reconecte chaves pelo gerenciador de segredos da nova instalação.",
+      "answeredBy": ["Elvis Serrão", "Lucas Lemes"]
+    },
+    {
+      "id": "faq-render",
+      "category": "Conteúdo",
+      "question": "Como testar vídeos 3D sem gastar a cota num projeto inteiro?",
+      "tldr": "Escolha uma cena curta, separe a renderização da geração de conteúdo e meça as duas etapas.",
+      "answer": "O grupo discutiu Blender rodando localmente e cenas com Three.js. Use uma cena com referências, câmera e iluminação simples. Meça o tempo de render e o custo das revisões. Quando a etapa for previsível, passe a tarefa para um script e concentre as chamadas ao modelo em roteiro, pesquisa ou correções.",
+      "answeredBy": ["Elvis Serrão", "Rafael Silva", "Allyson"]
+    },
+    {
+      "id": "faq-gemini-connection",
+      "category": "Custos",
+      "question": "Conectar Gemini por assinatura é igual a usar uma chave de API?",
+      "tldr": "São formas de acesso diferentes, com cotas, cobranças e termos próprios.",
+      "answer": "A conversa de 29/11 trouxe experiências com login por assinatura e chave do Google AI Studio. Os relatos não confirmaram uma regra geral de bloqueio. Para uso programático, confira as integrações permitidas e a documentação do Google. Se escolher a API, verifique a cota, o projeto associado e a cobrança.",
+      "answeredBy": ["Thalles Chizoti", "Wes", "Guilherme Bueno"]
     }
   ],
   "playbooks": [
@@ -559,7 +643,7 @@
       "title": "Checklist para a cota de 5h não acabar cedo",
       "tldr": "Pirâmide de modelos por dificuldade, contas de backup no OpenBot, nada de PDF cru e janela em 200k.",
       "credits": "Gabriel Buzzi Venturi, Guilherme Bueno, Hugo, Guilherme Santos e Lucas Teles",
-      "intro": "Ajustes simples que evitaram o bloqueio de 5 horas em operações diárias de conteúdo e código.",
+      "intro": "O grupo reuniu ajustes de modelo, janela e frequência e mediu o custo de repassar contexto em um fluxo.",
       "rules": [
         {
           "label": "Separe modelos pelo peso da tarefa",
@@ -576,6 +660,10 @@
         {
           "label": "Controle janelas e horários",
           "text": "Teste limitar o contexto em 200k quando notar respostas degradando em 400k, e pause rotinas pesadas durante a madrugada."
+        },
+        {
+          "label": "Meça o custo do repasse",
+          "text": "Compare tokens do mesmo fluxo antes e depois de remover histórico repetido. Registre entradas, saída esperada e apenas as referências necessárias em cada passagem."
         }
       ]
     },
@@ -602,6 +690,28 @@
         {
           "label": "Peça ajuda para a IA na instalação",
           "text": "Membros usaram Claude Code ou a extensão Claude in Chrome para criar a máquina, instalar Docker e subir o OpenBot sem apanhar no Linux."
+        }
+      ]
+    },
+    {
+      "id": "video-piloto",
+      "badge": "Vídeo",
+      "title": "Testar um vídeo automatizado antes de escalar",
+      "tldr": "Valide uma cena, meça o consumo e faça a primeira revisão antes de rodar a série.",
+      "credits": "Elvis Serrão, Rafael Silva, Allyson e Rubens Bacelar",
+      "intro": "O grupo mostrou fluxos de conteúdo que dividiam roteiro, cena e renderização. Use um vídeo curto para descobrir onde vale automatizar.",
+      "rules": [
+        {
+          "label": "Escolha uma cena com começo e fim",
+          "text": "Especifique estilo, duração, referências e o que precisa aparecer em tela."
+        },
+        {
+          "label": "Isole a renderização",
+          "text": "Deixe a máquina ou um script renderizar. Registre os ajustes de câmera, iluminação, quadros e áudio."
+        },
+        {
+          "label": "Revise antes de repetir",
+          "text": "Compare a cena com a referência e meça o tempo e o custo. Corrija a etapa com mais retrabalho antes de testar um lote."
         }
       ]
     }
@@ -786,156 +896,465 @@
       "description": "Mostram como profissionais liberais estão aplicando agentes no atendimento, na organização interna e em campanhas de clínica médica e advocacia.",
       "stack": ["OpenBot", "WhatsApp Oficial"],
       "link": null
+    },
+    {
+      "person": "Guilherme Bueno",
+      "role": "Projeto da comunidade",
+      "category": "Produtos & SaaS",
+      "project": "Portal Exército de Bots",
+      "tldr": "Notas do grupo em um painel público com gráficos, FAQ e um bot que aponta para as seções.",
+      "description": "Apresentado ao grupo em 27/11. O app resume o export em dados e guias. O chat usa Liquid para indicar atalhos e Haiku para perguntas com base na curadoria pública.",
+      "stack": ["GitHub Pages", "Cloudflare Workers", "OpenRouter"],
+      "link": "https://exercitodebots.com/"
+    },
+    {
+      "person": "Rafael Maria",
+      "role": "Automação de conteúdo",
+      "category": "Conteúdo & Mídia",
+      "project": "Fluxos de criação e postagem para um infoproduto",
+      "tldr": "Duas automações de vídeo com postagem no TikTok, em fase inicial.",
+      "description": "Em 28/11, Rafael relatou que montou duas automações para criar vídeos e publicar no TikTok com ligação a um infoproduto. O export não traz uma medição posterior de resultado.",
+      "stack": ["TikTok", "Automação de vídeo"],
+      "link": null
+    },
+    {
+      "person": "Rubens Bacelar",
+      "role": "Produção de conteúdo",
+      "category": "Conteúdo & Mídia",
+      "project": "Pipeline editorial em um único chat",
+      "tldr": "Etapas de conteúdo chamadas sob demanda, sem transferir o histórico entre agentes.",
+      "description": "Rubens descreveu a estrutura no dia 27 e comentou no dia 28 que publicou um vídeo em um canal que criou. O fluxo separava os resultados esperados de cada etapa em um chat só.",
+      "stack": ["IA generativa", "Fluxo editorial"],
+      "link": null
+    },
+    {
+      "person": "Fábio Oliveira",
+      "role": "Experimento pessoal",
+      "category": "Automação & Operações",
+      "project": "Agente pessoal para consultas de WhatsApp",
+      "tldr": "Experimento com WhatsApp MCP para auxiliar consultas do dia a dia.",
+      "description": "Em 27/11, Fábio relatou que montou um agente pessoal usando o conector mostrado nas aulas. O relato descreve o experimento, sem resultados de uma implantação comercial.",
+      "stack": ["WhatsApp MCP", "Agentes"],
+      "link": null
     }
   ],
   "gabrielStack": {
     "apps": [
-      { "name": "OpenBot", "use": "Agentes autônomos e operação multi-agente" },
-      { "name": "T3 Code", "use": "Desenvolvimento e building no dia a dia" },
-      { "name": "Wispr Flow / Hex", "use": "Voz para texto (migrando para o Hex)" },
-      { "name": "Raycast", "use": "Atalhos e launcher no Mac" },
-      { "name": "Ghostty", "use": "Terminal rápido e leve" },
-      { "name": "OrbStack", "use": "Containers gastando menos RAM que Docker Desktop" },
-      { "name": "Beekeeper Studio", "use": "Interface gráfica para bancos de dados" },
-      { "name": "Screen Studio", "use": "Gravação de tela com zoom e acabamento" },
-      { "name": "Yaak", "use": "Testes de APIs e requisições HTTP" },
-      { "name": "Executor", "use": "Centralizar servidores MCP" },
-      { "name": "Notion Calendar", "use": "Agenda e compromissos" },
-      { "name": "Stats", "use": "Monitor de RAM e CPU na barra do Mac" },
-      { "name": "CodexBar", "use": "Acompanhar consumo das assinaturas de IA" },
-      { "name": "Remotion + Remocn", "use": "Edição de vídeo em código com componentes prontos" },
-      { "name": "Edits + Edits MCP", "use": "Edição automatizada de Reels" },
-      { "name": "1Password", "use": "Gerenciador de senhas" }
+      {
+        "name": "OpenBot",
+        "use": "Agentes autônomos e operação multi-agente"
+      },
+      {
+        "name": "T3 Code",
+        "use": "Desenvolvimento e building no dia a dia"
+      },
+      {
+        "name": "Wispr Flow / Hex",
+        "use": "Voz para texto (migrando para o Hex)"
+      },
+      {
+        "name": "Raycast",
+        "use": "Atalhos e launcher no Mac"
+      },
+      {
+        "name": "Ghostty",
+        "use": "Terminal rápido e leve"
+      },
+      {
+        "name": "OrbStack",
+        "use": "Containers gastando menos RAM que Docker Desktop"
+      },
+      {
+        "name": "Beekeeper Studio",
+        "use": "Interface gráfica para bancos de dados"
+      },
+      {
+        "name": "Screen Studio",
+        "use": "Gravação de tela com zoom e acabamento"
+      },
+      {
+        "name": "Yaak",
+        "use": "Testes de APIs e requisições HTTP"
+      },
+      {
+        "name": "Executor",
+        "use": "Centralizar servidores MCP"
+      },
+      {
+        "name": "Notion Calendar",
+        "use": "Agenda e compromissos"
+      },
+      {
+        "name": "Stats",
+        "use": "Monitor de RAM e CPU na barra do Mac"
+      },
+      {
+        "name": "CodexBar",
+        "use": "Acompanhar consumo das assinaturas de IA"
+      },
+      {
+        "name": "Remotion + Remocn",
+        "use": "Edição de vídeo em código com componentes prontos"
+      },
+      {
+        "name": "Edits + Edits MCP",
+        "use": "Edição automatizada de Reels"
+      },
+      {
+        "name": "1Password",
+        "use": "Gerenciador de senhas"
+      }
     ],
     "services": [
-      { "name": "Cloudflare (Workers, R2, Domains)", "use": "Hospedagem geral, arquivos e domínios" },
-      { "name": "Upstash", "use": "Redis serverless e filas" },
-      { "name": "PlanetScale", "use": "Banco de dados gerenciado" },
-      { "name": "Dokploy", "use": "Painel para gerenciar VPS" },
-      { "name": "Woovi", "use": "Cobrança por Pix" },
-      { "name": "Stripe", "use": "Cartão e vendas internacionais" },
-      { "name": "RevenueCat", "use": "Assinaturas in-app (iOS e Android)" },
-      { "name": "Zernio", "use": "Automação de posts no Instagram e TikTok" },
-      { "name": "PostHog", "use": "Métricas e analytics de produto" },
-      { "name": "Infisical", "use": "Cofre de variáveis de ambiente (.env)" },
-      { "name": "MillionSend", "use": "Disparo de e-mails em alto volume" },
-      { "name": "Metabase", "use": "Dashboards de BI" },
-      { "name": "Sentry", "use": "Rastreamento de erros e observabilidade" }
+      {
+        "name": "Cloudflare (Workers, R2, Domains)",
+        "use": "Hospedagem geral, arquivos e domínios"
+      },
+      {
+        "name": "Upstash",
+        "use": "Redis serverless e filas"
+      },
+      {
+        "name": "PlanetScale",
+        "use": "Banco de dados gerenciado"
+      },
+      {
+        "name": "Dokploy",
+        "use": "Painel para gerenciar VPS"
+      },
+      {
+        "name": "Woovi",
+        "use": "Cobrança por Pix"
+      },
+      {
+        "name": "Stripe",
+        "use": "Cartão e vendas internacionais"
+      },
+      {
+        "name": "RevenueCat",
+        "use": "Assinaturas in-app (iOS e Android)"
+      },
+      {
+        "name": "Zernio",
+        "use": "Automação de posts no Instagram e TikTok"
+      },
+      {
+        "name": "PostHog",
+        "use": "Métricas e analytics de produto"
+      },
+      {
+        "name": "Infisical",
+        "use": "Cofre de variáveis de ambiente (.env)"
+      },
+      {
+        "name": "MillionSend",
+        "use": "Disparo de e-mails em alto volume"
+      },
+      {
+        "name": "Metabase",
+        "use": "Dashboards de BI"
+      },
+      {
+        "name": "Sentry",
+        "use": "Rastreamento de erros e observabilidade"
+      }
     ]
   },
   "communityResources": [
-    { "name": "WhatsApp MCP (BrOrlandi)", "category": "WhatsApp & MCP", "url": "https://whatsapp-mcp.brorlandi.xyz/", "note": "Conector MCP usado pelo Gabriel e outros membros." },
-    { "name": "wacli (OpenClaw)", "category": "WhatsApp & MCP", "url": "https://wacli.sh/", "note": "Sincroniza conversas para busca offline com menos risco." },
-    { "name": "WAHA", "category": "WhatsApp & MCP", "url": "https://github.com/devlikeapro/waha", "note": "API HTTP self-hosted para conectar bots ao WhatsApp." },
-    { "name": "Social Tunnel", "category": "WhatsApp & MCP", "url": "https://github.com/antoniofulg/social-tunnel", "note": "Túnel open source feito por membro para bloqueios de IP da Meta." },
-    { "name": "Local-MCP", "category": "WhatsApp & MCP", "url": "https://www.local-mcp.com/en", "note": "Reúne vários servidores MCP locais em um só app." },
-    { "name": "RankAgents", "category": "Agentes", "url": "https://rankagents.app/explore?view=grid", "note": "Ranking comparando plataformas de agentes." },
-    { "name": "Compozy", "category": "Agentes", "url": "https://compozy.com/", "note": "Orquestração para volume alto de implementações." },
-    { "name": "MausBot", "category": "Agentes", "url": "https://mausbot.com/", "note": "Alternativa técnica de agentes autônomos." },
-    { "name": "getdesign.md", "category": "Design & Vídeo", "url": "https://getdesign.md/", "note": "Arquivos design.md prontos para evitar UI genérica." },
-    { "name": "go-satori", "category": "Design & Vídeo", "url": "https://github.com/ChetasLua/go-satori", "note": "Geração programática de imagens e cards (dica do Hian)." },
-    { "name": "OpenArt Suite", "category": "Design & Vídeo", "url": "https://openart.ai/suite/home", "note": "Ferramenta de geração de imagens citada para criativos." },
-    { "name": "Wispr Flow", "category": "Voz & Reuniões", "url": "https://wisprflow.ai/", "note": "Ditado por voz mais consistente em português." },
-    { "name": "Hex (Anomaly)", "category": "Voz & Reuniões", "url": "https://anoma.ly/hex/", "note": "Ditado grátis, rápido e com app mobile." },
-    { "name": "FluidVoice", "category": "Voz & Reuniões", "url": "https://github.com/altic-dev/FluidVoice", "note": "Alternativa open source ao Wispr Flow." },
-    { "name": "Granola AI", "category": "Voz & Reuniões", "url": "https://www.granola.ai/", "note": "Transcreve reuniões sem bot na call e libera API." },
-    { "name": "Oracle Cloud Always Free", "category": "Infra & Telefonia", "url": "https://www.oracle.com/br/cloud/free/", "note": "VPS grátis (12 a 24 GB RAM) via Pay-As-You-Go." },
-    { "name": "Tailscale Funnel", "category": "Infra & Telefonia", "url": "https://tailscale.com/docs/features/tailscale-funnel", "note": "URL HTTPS pública para webhooks locais sem ngrok." },
-    { "name": "Fluke Empresas", "category": "Infra & Telefonia", "url": "https://flu.ke/empresas", "note": "Linhas móveis na rede Vivo com agente de ligações." },
-    { "name": "Avoip", "category": "Infra & Telefonia", "url": "https://avoip.com.br", "note": "Números virtuais nacionais." },
-    { "name": "Emissor NFS-e Nacional", "category": "Open Source", "url": "https://github.com/gabrielbuzziv/emissor-nfse-nacional", "note": "Projeto open source do Gabriel para emitir notas fiscais." },
-    { "name": "Trait Guard (EXERCITODEBOTS20)", "category": "Segurança", "url": "https://trait.run/exercito20", "note": "Monitoramento de VPS com 20% OFF recorrente + 7 dias grátis." }
+    {
+      "name": "WhatsApp MCP (BrOrlandi)",
+      "category": "WhatsApp & MCP",
+      "url": "https://whatsapp-mcp.brorlandi.xyz/",
+      "note": "Conector MCP usado pelo Gabriel e outros membros."
+    },
+    {
+      "name": "wacli (OpenClaw)",
+      "category": "WhatsApp & MCP",
+      "url": "https://wacli.sh/",
+      "note": "Sincroniza conversas para busca offline com menos risco."
+    },
+    {
+      "name": "WAHA",
+      "category": "WhatsApp & MCP",
+      "url": "https://github.com/devlikeapro/waha",
+      "note": "API HTTP self-hosted para conectar bots ao WhatsApp."
+    },
+    {
+      "name": "Social Tunnel",
+      "category": "WhatsApp & MCP",
+      "url": "https://github.com/antoniofulg/social-tunnel",
+      "note": "Túnel open source feito por membro para bloqueios de IP da Meta."
+    },
+    {
+      "name": "Local-MCP",
+      "category": "WhatsApp & MCP",
+      "url": "https://www.local-mcp.com/en",
+      "note": "Reúne vários servidores MCP locais em um só app."
+    },
+    {
+      "name": "RankAgents",
+      "category": "Agentes",
+      "url": "https://rankagents.app/explore?view=grid",
+      "note": "Ranking comparando plataformas de agentes."
+    },
+    {
+      "name": "Compozy",
+      "category": "Agentes",
+      "url": "https://compozy.com/",
+      "note": "Orquestração para volume alto de implementações."
+    },
+    {
+      "name": "MausBot",
+      "category": "Agentes",
+      "url": "https://mausbot.com/",
+      "note": "Alternativa técnica de agentes autônomos."
+    },
+    {
+      "name": "getdesign.md",
+      "category": "Design & Vídeo",
+      "url": "https://getdesign.md/",
+      "note": "Arquivos design.md prontos para evitar UI genérica."
+    },
+    {
+      "name": "go-satori",
+      "category": "Design & Vídeo",
+      "url": "https://github.com/ChetasLua/go-satori",
+      "note": "Geração programática de imagens e cards (dica do Hian)."
+    },
+    {
+      "name": "OpenArt Suite",
+      "category": "Design & Vídeo",
+      "url": "https://openart.ai/suite/home",
+      "note": "Ferramenta de geração de imagens citada para criativos."
+    },
+    {
+      "name": "Wispr Flow",
+      "category": "Voz & Reuniões",
+      "url": "https://wisprflow.ai/",
+      "note": "Ditado por voz mais consistente em português."
+    },
+    {
+      "name": "Hex (Anomaly)",
+      "category": "Voz & Reuniões",
+      "url": "https://anoma.ly/hex/",
+      "note": "Ditado grátis, rápido e com app mobile."
+    },
+    {
+      "name": "FluidVoice",
+      "category": "Voz & Reuniões",
+      "url": "https://github.com/altic-dev/FluidVoice",
+      "note": "Alternativa open source ao Wispr Flow."
+    },
+    {
+      "name": "Granola AI",
+      "category": "Voz & Reuniões",
+      "url": "https://www.granola.ai/",
+      "note": "Transcreve reuniões sem bot na call e libera API."
+    },
+    {
+      "name": "Oracle Cloud Always Free",
+      "category": "Infra & Telefonia",
+      "url": "https://www.oracle.com/br/cloud/free/",
+      "note": "VPS grátis (12 a 24 GB RAM) via Pay-As-You-Go."
+    },
+    {
+      "name": "Tailscale Funnel",
+      "category": "Infra & Telefonia",
+      "url": "https://tailscale.com/docs/features/tailscale-funnel",
+      "note": "URL HTTPS pública para webhooks locais sem ngrok."
+    },
+    {
+      "name": "Fluke Empresas",
+      "category": "Infra & Telefonia",
+      "url": "https://flu.ke/empresas",
+      "note": "Linhas móveis na rede Vivo com agente de ligações."
+    },
+    {
+      "name": "Avoip",
+      "category": "Infra & Telefonia",
+      "url": "https://avoip.com.br",
+      "note": "Números virtuais nacionais."
+    },
+    {
+      "name": "Emissor NFS-e Nacional",
+      "category": "Open Source",
+      "url": "https://github.com/gabrielbuzziv/emissor-nfse-nacional",
+      "note": "Projeto open source do Gabriel para emitir notas fiscais."
+    },
+    {
+      "name": "Trait Guard (EXERCITODEBOTS20)",
+      "category": "Segurança",
+      "url": "https://trait.run/exercito20",
+      "note": "Monitoramento de VPS com 20% OFF recorrente + 7 dias grátis."
+    },
+    {
+      "name": "Three.js",
+      "category": "Criação & Design",
+      "url": "https://threejs.org/docs/",
+      "note": "Referência oficial para os experimentos de cenas 3D."
+    },
+    {
+      "name": "API do Gemini",
+      "category": "Modelos & IA",
+      "url": "https://ai.google.dev/gemini-api/docs/api-key",
+      "note": "Documentação de autenticação da API e relação com projetos e cotas."
+    },
+    {
+      "name": "WhatsApp Business Platform",
+      "category": "WhatsApp & MCP",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview",
+      "note": "Documentação da Meta sobre integração, preços, modelos de mensagem e webhooks."
+    }
   ],
   "securityKit": [
-    { "name": "TruffleHog", "desc": "Acha chaves e tokens vazados no histórico do Git. Comece por ele.", "url": "https://github.com/trufflesecurity/trufflehog" },
-    { "name": "Trivy", "desc": "Varre vulnerabilidades em containers, pacotes e código.", "url": "https://github.com/aquasecurity/trivy" },
-    { "name": "Semgrep", "desc": "Análise estática rápida para bugs de segurança no código.", "url": "https://github.com/semgrep/semgrep" },
-    { "name": "Nuclei", "desc": "Scanner automatizado para servidores e APIs.", "url": "https://github.com/projectdiscovery/nuclei" },
-    { "name": "Claude Code Security Review", "desc": "Revisão de segurança da Anthropic para código.", "url": "https://github.com/anthropics/claude-code-security-review" },
-    { "name": "Codex Security", "desc": "Análise de segurança da OpenAI.", "url": "https://github.com/openai/codex-security" },
-    { "name": "Cloudflare Security Audit Skill", "desc": "Skill da Cloudflare para auditorias.", "url": "https://github.com/cloudflare/security-audit-skill" },
-    { "name": "SkillSpector (NVIDIA)", "desc": "Verifica riscos dentro de skills de agentes.", "url": "https://github.com/NVIDIA/SkillSpector" },
-    { "name": "Strix", "desc": "Agente ofensivo para testes de invasão.", "url": "https://github.com/usestrix/strix" },
-    { "name": "PyRIT (Microsoft)", "desc": "Framework de red teaming para modelos de linguagem.", "url": "https://github.com/microsoft/PyRIT" },
-    { "name": "ClamAV (Cisco Talos)", "desc": "Antivírus open source para servidores.", "url": "https://github.com/Cisco-Talos/clamav" },
-    { "name": "Blind LLM Agents (BLA)", "desc": "Avaliação de riscos em agentes autônomos.", "url": "https://github.com/qybaihe/bla" }
+    {
+      "name": "TruffleHog",
+      "desc": "Acha chaves e tokens vazados no histórico do Git. Comece por ele.",
+      "url": "https://github.com/trufflesecurity/trufflehog"
+    },
+    {
+      "name": "Trivy",
+      "desc": "Varre vulnerabilidades em containers, pacotes e código.",
+      "url": "https://github.com/aquasecurity/trivy"
+    },
+    {
+      "name": "Semgrep",
+      "desc": "Análise estática rápida para bugs de segurança no código.",
+      "url": "https://github.com/semgrep/semgrep"
+    },
+    {
+      "name": "Nuclei",
+      "desc": "Scanner automatizado para servidores e APIs.",
+      "url": "https://github.com/projectdiscovery/nuclei"
+    },
+    {
+      "name": "Claude Code Security Review",
+      "desc": "Revisão de segurança da Anthropic para código.",
+      "url": "https://github.com/anthropics/claude-code-security-review"
+    },
+    {
+      "name": "Codex Security",
+      "desc": "Análise de segurança da OpenAI.",
+      "url": "https://github.com/openai/codex-security"
+    },
+    {
+      "name": "Cloudflare Security Audit Skill",
+      "desc": "Skill da Cloudflare para auditorias.",
+      "url": "https://github.com/cloudflare/security-audit-skill"
+    },
+    {
+      "name": "SkillSpector (NVIDIA)",
+      "desc": "Verifica riscos dentro de skills de agentes.",
+      "url": "https://github.com/NVIDIA/SkillSpector"
+    },
+    {
+      "name": "Strix",
+      "desc": "Agente ofensivo para testes de invasão.",
+      "url": "https://github.com/usestrix/strix"
+    },
+    {
+      "name": "PyRIT (Microsoft)",
+      "desc": "Framework de red teaming para modelos de linguagem.",
+      "url": "https://github.com/microsoft/PyRIT"
+    },
+    {
+      "name": "ClamAV (Cisco Talos)",
+      "desc": "Antivírus open source para servidores.",
+      "url": "https://github.com/Cisco-Talos/clamav"
+    },
+    {
+      "name": "Blind LLM Agents (BLA)",
+      "desc": "Avaliação de riscos em agentes autônomos.",
+      "url": "https://github.com/qybaihe/bla"
+    }
   ],
   "analytics": {
     "daily": [
-      { "date": "23/11", "label": "Seg 23/11", "messages": 45, "activeMembers": 17, "note": "Início da janela (noite)" },
-      { "date": "24/11", "label": "Ter 24/11", "messages": 489, "activeMembers": 88, "note": "Stack do Gabriel, T3 Code e VPS" },
-      { "date": "25/11", "label": "Qua 25/11", "messages": 524, "activeMembers": 78, "note": "Oracle Free, Agentes.chat e Gemini Neon" },
-      { "date": "26/11", "label": "Qui 26/11", "messages": 634, "activeMembers": 75, "note": "Pico: tokens, Duet, Stripe vs Asaas" },
-      { "date": "27/11", "label": "Sex 27/11", "messages": 129, "activeMembers": 34, "note": "Parcial até 17h: WhatsApp e agências" }
+      { "date": "20/11", "label": "Sex 20/11", "messages": 463, "activeMembers": 72, "note": "VS Code, T3 e custo de assinaturas" },
+      { "date": "21/11", "label": "Sáb 21/11", "messages": 237, "activeMembers": 57, "note": "Configuração local, migração e rotinas" },
+      { "date": "22/11", "label": "Dom 22/11", "messages": 94, "activeMembers": 34, "note": "Primeiros fluxos de WhatsApp e automações" },
+      { "date": "23/11", "label": "Seg 23/11", "messages": 543, "activeMembers": 83, "note": "Atendimento por WhatsApp, produção de vídeo e OpenBot" },
+      { "date": "24/11", "label": "Ter 24/11", "messages": 488, "activeMembers": 87, "note": "Stack do Gabriel, T3 Code e VPS" },
+      { "date": "25/11", "label": "Qua 25/11", "messages": 522, "activeMembers": 78, "note": "Oracle Free, Agentes.chat e Gemini" },
+      { "date": "26/11", "label": "Qui 26/11", "messages": 632, "activeMembers": 74, "note": "Tokens, Duet e cobranças no Brasil" },
+      { "date": "27/11", "label": "Sex 27/11", "messages": 752, "activeMembers": 63, "note": "Ferramentas de código, produção para YouTube e projetos do grupo" },
+      { "date": "28/11", "label": "Sáb 28/11", "messages": 188, "activeMembers": 44, "note": "Webhooks de pagamento, VPS e ditado" },
+      { "date": "29/11", "label": "Dom 29/11", "messages": 154, "activeMembers": 37, "note": "Custo entre agentes, acesso ao Gemini e vídeo 3D" },
+      { "date": "30/11", "label": "Seg 30/11", "messages": 70, "activeMembers": 26, "note": "Parcial até 12h36. Canais no OpenBot e opções de VPS" }
     ],
     "hourly": [
-      { "hour": 0, "messages": 2 },
-      { "hour": 1, "messages": 10 },
-      { "hour": 2, "messages": 0 },
-      { "hour": 3, "messages": 1 },
-      { "hour": 4, "messages": 0 },
+      { "hour": 0, "messages": 23 },
+      { "hour": 1, "messages": 18 },
+      { "hour": 2, "messages": 8 },
+      { "hour": 3, "messages": 7 },
+      { "hour": 4, "messages": 4 },
       { "hour": 5, "messages": 11 },
-      { "hour": 6, "messages": 7 },
-      { "hour": 7, "messages": 37 },
-      { "hour": 8, "messages": 38 },
-      { "hour": 9, "messages": 108 },
-      { "hour": 10, "messages": 167 },
-      { "hour": 11, "messages": 79 },
-      { "hour": 12, "messages": 100 },
-      { "hour": 13, "messages": 128 },
-      { "hour": 14, "messages": 138 },
-      { "hour": 15, "messages": 81 },
-      { "hour": 16, "messages": 59 },
-      { "hour": 17, "messages": 172 },
-      { "hour": 18, "messages": 186 },
-      { "hour": 19, "messages": 186 },
-      { "hour": 20, "messages": 63 },
-      { "hour": 21, "messages": 106 },
-      { "hour": 22, "messages": 96 },
-      { "hour": 23, "messages": 46 }
+      { "hour": 6, "messages": 13 },
+      { "hour": 7, "messages": 74 },
+      { "hour": 8, "messages": 120 },
+      { "hour": 9, "messages": 201 },
+      { "hour": 10, "messages": 375 },
+      { "hour": 11, "messages": 320 },
+      { "hour": 12, "messages": 205 },
+      { "hour": 13, "messages": 266 },
+      { "hour": 14, "messages": 214 },
+      { "hour": 15, "messages": 149 },
+      { "hour": 16, "messages": 184 },
+      { "hour": 17, "messages": 346 },
+      { "hour": 18, "messages": 390 },
+      { "hour": 19, "messages": 330 },
+      { "hour": 20, "messages": 111 },
+      { "hour": 21, "messages": 239 },
+      { "hour": 22, "messages": 280 },
+      { "hour": 23, "messages": 255 }
     ],
     "topics": [
-      { "name": "Claude / Anthropic", "messages": 162, "techId": "claude" },
-      { "name": "OpenBot", "messages": 125, "techId": "openbot" },
-      { "name": "VPS & Infra Cloud", "messages": 98, "techId": "vps-infra" },
-      { "name": "ChatGPT / Codex", "messages": 44, "techId": "chatgpt-codex" },
-      { "name": "Redes Sociais & Conteúdo", "messages": 41, "techId": null },
-      { "name": "WhatsApp & Automação", "messages": 29, "techId": "whatsapp-stack" },
-      { "name": "Gemini & Google Flow", "messages": 26, "techId": "gemini-flow" },
-      { "name": "T3 Code", "messages": 22, "techId": "t3code" },
-      { "name": "Pagamentos (Stripe/Asaas)", "messages": 20, "techId": "payments-email" },
-      { "name": "MCP & Executor", "messages": 20, "techId": null },
-      { "name": "Orca ADE", "messages": 18, "techId": "orca" },
-      { "name": "Voz para texto", "messages": 17, "techId": "voice-tools" },
-      { "name": "Áudio, Vídeo & Reuniões", "messages": 16, "techId": null },
-      { "name": "Hermes", "messages": 15, "techId": "hermes" },
-      { "name": "Tailscale / Ngrok", "messages": 14, "techId": null },
-      { "name": "Grok / GrokBot", "messages": 14, "techId": "grokbot" },
-      { "name": "Agentes.chat", "messages": 12, "techId": "agentes-chat" }
+      { "name": "Claude / Anthropic", "messages": 285, "techId": "claude" },
+      { "name": "OpenBot", "messages": 265, "techId": "openbot" },
+      { "name": "VPS e nuvem", "messages": 135, "techId": "vps-infra" },
+      { "name": "Consumo de tokens", "messages": 101, "techId": null },
+      { "name": "Redes sociais e conteúdo", "messages": 70, "techId": null },
+      { "name": "MCP, webhooks e Executor", "messages": 67, "techId": null },
+      { "name": "WhatsApp e automação", "messages": 64, "techId": "whatsapp-stack" },
+      { "name": "Orca ADE", "messages": 46, "techId": "orca" },
+      { "name": "Gemini e Google Flow", "messages": 45, "techId": "gemini-flow" },
+      { "name": "T3 Code", "messages": 45, "techId": "t3code" },
+      { "name": "ChatGPT / Codex", "messages": 43, "techId": "chatgpt-codex" },
+      { "name": "Ditado e transcrição", "messages": 40, "techId": "voice-tools" },
+      { "name": "Grok / GrokBot", "messages": 34, "techId": "grokbot" },
+      { "name": "Agentes.chat", "messages": 29, "techId": "agentes-chat" },
+      { "name": "Hermes", "messages": 27, "techId": "hermes" },
+      { "name": "Pagamentos e e-mail", "messages": 20, "techId": "payments-email" },
+      { "name": "Claude Duet", "messages": 18, "techId": "claude-duet" },
+      { "name": "Blender, Three.js e Remotion", "messages": 18, "techId": "video-render" },
+      { "name": "Tailscale / Ngrok", "messages": 16, "techId": null },
+      { "name": "DeepSeek e GLM", "messages": 15, "techId": "econ-models" },
+      { "name": "MausBot / Compozy", "messages": 7, "techId": "mausbot-compozy" },
+      { "name": "OpenRouter", "messages": 3, "techId": "openrouter" }
     ],
     "topContributors": [
-      { "name": "Rafael Silva", "messages": 153 },
-      { "name": "Henrique", "messages": 111 },
-      { "name": "Gabriel Buzzi Venturi", "messages": 99 },
-      { "name": "Rodrigo Ribeiro", "messages": 90 },
-      { "name": "Gabriel", "messages": 70 },
-      { "name": "Lucas Teles", "messages": 69 },
-      { "name": "Hian Lucas", "messages": 60 },
-      { "name": "Guilherme Bueno", "messages": 58 },
-      { "name": "Elvis Serrão", "messages": 46 },
-      { "name": "Guilherme Santos", "messages": 44 }
+      { "name": "Rafael Silva", "messages": 236 },
+      { "name": "Henrique", "messages": 229 },
+      { "name": "Gustavo Marques", "messages": 203 },
+      { "name": "Gabriel Buzzi Venturi", "messages": 199 },
+      { "name": "Gabriel", "messages": 150 },
+      { "name": "Elvis Serrão", "messages": 143 },
+      { "name": "Loran Corrêa", "messages": 113 },
+      { "name": "Hian Lucas", "messages": 106 },
+      { "name": "Guilherme Bueno", "messages": 94 },
+      { "name": "Lucas Teles", "messages": 92 }
     ],
     "geography": {
-      "sampleNote": "63 entradas com DDD ou código de país visível no período (outros 44 entraram com nome exibido).",
+      "sampleNote": "45 de 297 avisos de entrada por link no novo export exibiam DDD ou código de país. O DDD é do número, não prova residência.",
       "regions": [
-        { "name": "Sudeste", "count": 29, "states": "SP (19), MG (6), RJ (3), ES (1)" },
-        { "name": "Sul", "count": 14, "states": "SC (5), PR (5), RS (4)" },
-        { "name": "Nordeste", "count": 13, "states": "BA (4), PE (3), AL (2), CE (1), MA (1), PB (1), PI (1)" },
-        { "name": "Norte", "count": 3, "states": "AC (1), AM (1), RO (1)" },
-        { "name": "Centro-Oeste", "count": 3, "states": "GO (3)" },
-        { "name": "Exterior", "count": 1, "states": "Austrália (+61)" }
+        { "name": "Sudeste", "count": 24, "states": "SP (16), MG (6), ES (1), RJ (1)" },
+        { "name": "Sul", "count": 8, "states": "RS (3), SC (3), PR (2)" },
+        { "name": "Nordeste", "count": 6, "states": "BA (4), AL (1), SE (1)" },
+        { "name": "Norte", "count": 3, "states": "AM (2), RO (1)" },
+        { "name": "Centro-Oeste", "count": 2, "states": "GO (2)" },
+        { "name": "Exterior", "count": 2, "states": "+1 (1), +48 (1)" }
       ],
-      "allDdds": ["11", "12", "13", "15", "17", "18", "19", "21", "27", "31", "33", "34", "35", "41", "43", "44", "47", "51", "54", "62", "68", "69", "71", "74", "77", "81", "82", "83", "88", "89", "92", "99", "+61"]
+      "allDdds": ["11", "12", "13", "14", "16", "18", "19", "21", "27", "31", "33", "34", "35", "41", "47", "48", "51", "54", "62", "69", "71", "74", "79", "82", "92", "+1", "+48"]
     }
   }
 }
