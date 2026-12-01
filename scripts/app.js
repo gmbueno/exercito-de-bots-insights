@@ -17,6 +17,7 @@
     drawerList: [],
     drawerIndex: -1,
     drawerKind: null,
+    drawerTrigger: null,
   };
 
   function esc(str) {
@@ -117,7 +118,6 @@
     const index = items?.findIndex((item) => item.id === drawerId) ?? -1;
     if (index >= 0) {
       openDrawer(drawerKind, items, index);
-      document.querySelector("#detailDrawer button[data-close-drawer]").focus();
     } else {
       document.querySelector(`.view-tab[data-view="${view}"]`).focus();
     }
@@ -131,13 +131,20 @@
     renderDrawerContent();
 
     const drawer = document.getElementById("detailDrawer");
+    if (drawer.hidden) state.drawerTrigger = document.activeElement;
     drawer.hidden = false;
     drawer.setAttribute("aria-hidden", "false");
     document.body.classList.add("drawer-open");
+    drawer.querySelector("button[data-close-drawer]").focus({ preventScroll: true });
   }
 
   function closeDrawer() {
     const drawer = document.getElementById("detailDrawer");
+    if (drawer.contains(document.activeElement)) {
+      const fallback = document.querySelector(".view-tab.active");
+      (state.drawerTrigger?.getClientRects().length ? state.drawerTrigger : fallback)?.focus({ preventScroll: true });
+    }
+    state.drawerTrigger = null;
     drawer.hidden = true;
     drawer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("drawer-open");
