@@ -10,7 +10,7 @@ routes = [
 ]
 
 [vars]
-INSIGHTS_URL = "https://exercitodebots.com/data/insights.json"
+INSIGHTS_URL = "https://exercitodebots.com/data/insights.json?v=20261130"
 DECISIONS_MODEL = "liquid/d1.2-ultra"
 CHAT_MODEL = "anthropic/claude-haiku-5.5"
 
