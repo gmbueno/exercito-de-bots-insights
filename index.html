@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exército de Bots: notas da semana (23 a 27/11/2026)</title>
-  <meta name="description" content="Resumo interativo de 1.821 mensagens do grupo Exército de Bots: gráficos, o que funcionou em cada ferramenta, dúvidas frequentes, playbooks e projetos." />
-  <meta property="og:title" content="Exército de Bots: notas da semana" />
-  <meta property="og:description" content="1.821 mensagens, 160 pessoas ativas e 327 dúvidas condensadas em dados, comparativos diretos e guias práticos." />
+  <title>Exército de Bots: notas do grupo GERAL</title>
+  <meta name="description" content="Gráficos, dúvidas frequentes, ferramentas e projetos do grupo GERAL da comunidade Exército de Bots." />
+  <meta property="og:title" content="Exército de Bots: notas do grupo GERAL" />
+  <meta property="og:description" content="Veja os assuntos mais discutidos, compare ferramentas e conheça os projetos da turma." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#070b14" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/main.css?v=20261130" />
   <link rel="stylesheet" href="./styles/chat.css" />
 </head>
 <body>
@@ -36,7 +36,7 @@
         </span>
         <span class="brand-text">
           <strong>Exército de Bots</strong>
-          <span>Notas do grupo GERAL · 23 a 27/11</span>
+          <span>Notas do grupo GERAL <span data-report-period></span></span>
         </span>
       </a>
 
@@ -77,23 +77,23 @@
       <div class="container view-nav-scroll" role="tablist">
         <button class="view-tab active" data-view="visao" role="tab" aria-selected="true">
           <span>Resumo &amp; Dados</span>
-          <span class="tab-badge">1,8k</span>
+          <span class="tab-badge" id="overviewBadge"></span>
         </button>
         <button class="view-tab" data-view="tech" role="tab" aria-selected="false">
           <span>Tecnologias</span>
-          <span class="tab-badge">16</span>
+          <span class="tab-badge" id="techBadge"></span>
         </button>
         <button class="view-tab" data-view="duvidas" role="tab" aria-selected="false">
           <span>Dúvidas &amp; Guias</span>
-          <span class="tab-badge">14 + 3</span>
+          <span class="tab-badge" id="faqBadge"></span>
         </button>
         <button class="view-tab" data-view="stack" role="tab" aria-selected="false">
           <span>Ferramentas &amp; Links</span>
-          <span class="tab-badge">62</span>
+          <span class="tab-badge" id="stackBadge"></span>
         </button>
         <button class="view-tab" data-view="projetos" role="tab" aria-selected="false">
           <span>Projetos</span>
-          <span class="tab-badge">18</span>
+          <span class="tab-badge" id="projectsBadge"></span>
         </button>
       </div>
     </nav>
@@ -106,20 +106,20 @@
         <div class="masthead-left">
           <div class="meta-line">
             <span class="pulse-dot"></span>
-            <span>Grupo GERAL · 23 a 27 de novembro de 2026 · Sem números de telefone</span>
+            <span>Grupo GERAL <span data-report-period></span></span>
           </div>
-          <h1>O que o <span class="gradient-text">Exército de Bots</span> discutiu na semana</h1>
+          <h1>O que o <span class="gradient-text">Exército de Bots</span> discutiu no grupo GERAL</h1>
           <p class="lead">
-            1.821 mensagens e 327 perguntas condensadas em gráficos, comparações curtas e guias diretos. Clique em qualquer item para abrir os detalhes sem encarar blocos de texto.
+            Os assuntos mais discutidos, o que a turma testou e os projetos que saíram da conversa.
           </p>
         </div>
-        <div id="kpiStrip" class="kpi-strip" aria-label="Números da semana"></div>
+        <div id="kpiStrip" class="kpi-strip" aria-label="Números do período"></div>
       </div>
 
-      <!-- 5 Compact Findings -->
+      <!-- Destaques -->
       <div class="block">
         <div class="block-head">
-          <h2>5 conclusões rápidas da semana</h2>
+          <h2>O que vale ler primeiro</h2>
           <span class="block-hint">Clique para ler o contexto completo</span>
         </div>
         <div id="highlightsStrip" class="findings-grid"></div>
@@ -139,7 +139,7 @@
                 <h3>Mensagens por dia</h3>
                 <p>Volume diário e pessoas ativas</p>
               </div>
-              <span class="pill pill-emerald">Pico 26/11: 634</span>
+              <span class="pill pill-emerald" id="dailyPeak"></span>
             </div>
             <div id="dailyChart" class="chart-host"></div>
           </article>
@@ -148,9 +148,9 @@
             <div class="chart-head">
               <div>
                 <h3>Horários mais movimentados (BRT)</h3>
-                <p>Picos às 10h e entre 17h e 19h</p>
+                <p>Faixa de três horas com mais mensagens</p>
               </div>
-              <span class="pill pill-cyan">17h às 19h: 544</span>
+              <span class="pill pill-cyan" id="hourlyPeak"></span>
             </div>
             <div id="hourlyChart" class="chart-host"></div>
           </article>
@@ -159,9 +159,9 @@
             <div class="chart-head">
               <div>
                 <h3>Assuntos mais citados</h3>
-                <p>Clique em um tema com seta para abrir o comparativo detalhado</p>
+                <p>Contagem por termos. Os temas com seta abrem comparativos.</p>
               </div>
-              <button class="text-link" type="button" data-jump-view="tech">Ver todas as 16 tecnologias →</button>
+              <button class="text-link" type="button" data-jump-view="tech">Ver todas as tecnologias →</button>
             </div>
             <div id="topicsChart" class="chart-host"></div>
           </article>
@@ -175,7 +175,7 @@
             <div class="chart-head">
               <div>
                 <h3>Quem mais puxou assunto</h3>
-                <p>Top 10 por volume de mensagens (160 ativos no total)</p>
+                <p id="activeContributors">Remetentes com mais mensagens</p>
               </div>
             </div>
             <div id="contributorsList" class="rank-list"></div>
@@ -187,15 +187,19 @@
                 <h3>De onde veio quem entrou no grupo</h3>
                 <p id="geoNote"></p>
               </div>
-              <span class="pill pill-violet">32 DDDs + Exterior</span>
+              <span class="pill pill-violet" id="geoBadge"></span>
             </div>
             <div id="regionsBars" class="regions-bars"></div>
             <details class="ddd-details">
-              <summary>Ver lista dos 33 códigos registrados</summary>
+              <summary>Ver códigos registrados</summary>
               <div id="dddCloud" class="ddd-cloud"></div>
             </details>
           </article>
         </div>
+        <details class="ddd-details" id="reportMethod">
+          <summary>Como os dados foram contados</summary>
+          <p id="methodText"></p>
+        </details>
       </div>
     </section>
 
@@ -242,7 +246,7 @@
 
       <div class="block-tight">
         <div class="block-head">
-          <h2>3 playbooks diretos ao ponto</h2>
+          <h2>Guias da turma</h2>
           <span class="block-hint">Clique para abrir o passo a passo completo</span>
         </div>
         <div id="playbooksRow" class="playbooks-strip"></div>
@@ -265,15 +269,15 @@
       <div class="view-header">
         <div>
           <h1>Ferramentas recomendadas e links úteis</h1>
-          <p class="lead">A stack que o Gabriel Buzzi Venturi compartilhou, links validados no chat e os 12 repositórios de segurança citados por Bruno Camossi.</p>
+          <p class="lead">A stack que o Gabriel Buzzi Venturi compartilhou, recursos citados no grupo e a curadoria de segurança do Bruno Camossi.</p>
         </div>
       </div>
 
       <div class="toolbar">
         <div class="stack-tabs" role="tablist" aria-label="Categorias do diretório">
-          <button class="stack-tab active" data-stack-tab="gabriel" role="tab" aria-selected="true">Stack do Gabriel (29)</button>
-          <button class="stack-tab" data-stack-tab="community" role="tab" aria-selected="false">Links do grupo (21)</button>
-          <button class="stack-tab" data-stack-tab="security" role="tab" aria-selected="false">Kit segurança (12)</button>
+          <button class="stack-tab active" data-stack-tab="gabriel" role="tab" aria-selected="true">Stack do Gabriel</button>
+          <button class="stack-tab" data-stack-tab="community" role="tab" aria-selected="false">Links do grupo</button>
+          <button class="stack-tab" data-stack-tab="security" role="tab" aria-selected="false">Kit segurança</button>
         </div>
         <input id="stackSearch" class="text-input" type="search" placeholder="Filtrar ferramenta ou link..." aria-label="Filtrar ferramentas" />
       </div>
@@ -314,7 +318,7 @@
       <div class="view-header">
         <div>
           <h1>O que a galera está construindo</h1>
-          <p class="lead">18 projetos, operações e experimentos compartilhados no grupo. Clique em um card para ler os detalhes.</p>
+          <p class="lead">Projetos, operações e experimentos compartilhados no grupo.</p>
         </div>
       </div>
 
@@ -330,7 +334,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>
-        <strong>Exército de Bots</strong> · Notas do grupo GERAL (23 a 27/11/2026). Sem números de telefone, e-mails pessoais ou export bruto.
+        <strong>Exército de Bots</strong> · Notas do grupo GERAL <span data-report-period></span>.
       </p>
       <div class="footer-links">
         <a href="https://github.com/gmbueno/exercito-de-bots-insights" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
@@ -374,7 +378,7 @@
     <header class="chat-header">
       <div>
         <h2 id="chatTitle">Pergunte ao bot</h2>
-        <p>Exército de Bots · 23 a 27/11</p>
+        <p>Exército de Bots <span data-report-period></span></p>
       </div>
       <button id="closeChat" class="icon-btn" type="button" aria-label="Fechar chat" autofocus>✕</button>
     </header>
@@ -404,8 +408,8 @@
   <!-- FLOATING CHART TOOLTIP -->
   <div id="chartTooltip" class="chart-tooltip" hidden></div>
 
-  <script src="./scripts/charts.js" defer></script>
-  <script src="./scripts/app.js?v=chat-1" defer></script>
+  <script src="./scripts/charts.js?v=20261130" defer></script>
+  <script src="./scripts/app.js?v=20261130" defer></script>
   <script src="./scripts/chat.js" defer></script>
 </body>
 </html>

@@ -54,6 +54,8 @@ window.InsightsCharts = (function () {
     const maxVal = Math.max(...daily.map((d) => d.messages), 1);
     const step = innerW / daily.length;
     const barW = Math.min(52, step * 0.56);
+    const compact = daily.length > 7;
+    const labelEvery = Math.ceil(daily.length / 7);
 
     const gridLines = [0, 0.5, 1]
       .map((f) => {
@@ -72,13 +74,16 @@ window.InsightsCharts = (function () {
         const h = (d.messages / maxVal) * innerH;
         const y = pad.top + innerH - h;
         const isPeak = d.messages === maxVal;
+        const last = daily.length - 1;
+        const showDate = i === last || (i % labelEvery === 0 && i + labelEvery - 1 < last);
         const fill = isPeak ? "url(#gradPeak)" : "url(#gradDaily)";
         return `
           <g class="chart-bar-hit" data-tip-title="${esc(d.label)}: ${d.messages} msgs" data-tip-sub="${d.activeMembers} ativos · ${esc(d.note)}">
+            <title>${esc(d.label)} · ${d.messages} mensagens · ${d.activeMembers} remetentes</title>
             <rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${Math.max(4, h)}" rx="7" fill="${fill}" />
-            <text x="${cx}" y="${y - 7}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor" font-family="IBM Plex Mono, monospace">${d.messages}</text>
-            <text x="${cx}" y="${H - 21}" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.82">${esc(d.date)}</text>
-            <text x="${cx}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.5">${d.activeMembers} ativos</text>
+            ${!compact || isPeak ? `<text x="${cx}" y="${y - 7}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor" font-family="IBM Plex Mono, monospace">${d.messages}</text>` : ""}
+            ${showDate ? `<text x="${cx}" y="${H - 21}" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.82">${esc(d.date)}</text>` : ""}
+            ${!compact ? `<text x="${cx}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.5">${d.activeMembers} ativos</text>` : ""}
           </g>
         `;
       })
@@ -112,6 +117,10 @@ window.InsightsCharts = (function () {
     const maxVal = Math.max(...hourly.map((d) => d.messages), 1);
     const step = innerW / hourly.length;
     const barW = Math.max(8, step * 0.66);
+    const peakHour = hourly.slice(0, -2).reduce((best, _, i) => {
+      const total = hourly[i].messages + hourly[i + 1].messages + hourly[i + 2].messages;
+      return total > best.total ? { i, total } : best;
+    }, { i: 0, total: 0 }).i;
 
     const gridLines = [0, 0.5, 1]
       .map((f) => {
@@ -129,7 +138,7 @@ window.InsightsCharts = (function () {
         const cx = pad.left + step * i + step / 2;
         const h = (d.messages / maxVal) * innerH;
         const y = pad.top + innerH - h;
-        const isHot = d.messages >= 160;
+        const isHot = i >= peakHour && i < peakHour + 3;
         const fill = isHot ? "#22d3ee" : "#10b981";
         const opacity = d.messages === 0 ? 0.14 : isHot ? 0.95 : 0.62;
         const label = d.hour % 3 === 0 ? `${String(d.hour).padStart(2, "0")}h` : "";

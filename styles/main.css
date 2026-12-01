@@ -466,10 +466,10 @@ body.drawer-open { overflow: hidden; }
 .pill-violet { background: var(--violet-soft); color: var(--violet); }
 .pill-neutral { background: var(--subtle); color: var(--text-muted); border: 1px solid var(--border); }
 
-/* 5 Findings (compact clickable cards) */
+/* Findings */
 .findings-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 

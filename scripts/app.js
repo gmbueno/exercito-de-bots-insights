@@ -241,15 +241,42 @@
   }
 
   /* VIEW 1: RESUMO & DADOS */
+  const integerFormat = new Intl.NumberFormat("pt-BR");
+  const compactFormat = new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 });
+
+  function renderReportLabels(data) {
+    const { kpis: k, meta, gabrielStack, communityResources, securityKit } = data;
+    const geo = `${k.uniqueDdds} DDDs${k.internationalJoins ? " + exterior" : ""}`;
+    document.querySelectorAll("[data-report-period]").forEach((el) => {
+      el.textContent = `· ${meta.periodShort}`;
+    });
+
+    const labels = {
+      overviewBadge: compactFormat.format(k.userMessages),
+      techBadge: data.technologies.length,
+      faqBadge: `${data.faqs.length} + ${data.playbooks.length}`,
+      stackBadge: gabrielStack.apps.length + gabrielStack.services.length + communityResources.length + securityKit.length,
+      projectsBadge: data.projects.length,
+      dailyPeak: `Pico ${k.peakDay} · ${integerFormat.format(k.peakDayMessages)}`,
+      hourlyPeak: `${k.peakHours} · ${integerFormat.format(k.peakHoursMessages)}`,
+      activeContributors: `${integerFormat.format(k.activeMembers)} remetentes distintos com mensagens no período`,
+      geoBadge: geo,
+      methodText: `O export termina em ${meta.cutoff} (horário de Brasília). Contamos mensagens dos participantes, incluindo mídia e excluindo avisos do WhatsApp. O indicador “?” conta mensagens com ponto de interrogação. Os temas são contados por termos e podem se sobrepor. A curadoria usa o texto e as legendas. Os ${meta.attachments} anexos ficaram fora da análise.`,
+    };
+    Object.entries(labels).forEach(([id, value]) => {
+      document.getElementById(id).textContent = value;
+    });
+  }
+
   function renderOverview(data) {
     const k = data.kpis;
     const cells = [
-      { v: k.userMessages.toLocaleString("pt-BR"), l: "Mensagens (5 dias)" },
-      { v: k.activeMembers, l: "Pessoas ativas" },
-      { v: k.questionsAsked, l: `Dúvidas (${k.questionSharePct}%)` },
-      { v: k.linksShared, l: "Links no chat" },
-      { v: `${k.uniqueDdds} + 1`, l: "DDDs + Exterior" },
-      { v: k.peakHours, l: `Pico (${k.peakDay})` },
+      { v: integerFormat.format(k.userMessages), l: `Mensagens (${data.meta.daysAnalyzed} dias)` },
+      { v: integerFormat.format(k.activeMembers), l: "Remetentes ativos" },
+      { v: integerFormat.format(k.questionsAsked), l: `Mensagens com “?” (${k.questionSharePct}%)` },
+      { v: integerFormat.format(k.linksShared), l: "Links distintos no chat" },
+      { v: integerFormat.format(k.uniqueDdds), l: "DDDs brasileiros" },
+      { v: k.peakHours, l: "Faixa mais ativa" },
     ];
     document.getElementById("kpiStrip").innerHTML = cells
       .map((c) => `<div class="kpi-cell"><div class="kpi-val">${esc(c.v)}</div><div class="kpi-lbl">${esc(c.l)}</div></div>`)
@@ -775,10 +802,11 @@
     document.addEventListener("chat:navigate", (event) => openChatDestination(event.detail));
 
     try {
-      const res = await fetch("./data/insights.json");
+      const res = await fetch("./data/insights.json?v=20261130");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
 
+      renderReportLabels(state.data);
       renderOverview(state.data);
       renderTechFilters();
       renderTechList();
